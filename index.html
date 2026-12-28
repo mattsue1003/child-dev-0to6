@@ -4,43 +4,44 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>0–6 歲發展資料庫</title>
-<meta name="claude:search" content="0 到 6 歲兒童發展資料庫，分成 11 個月齡階段。家長選月齡或輸入生日，就能看里程碑、需要注意的警訊、在家活動與已標好時間的 YouTube 示範影片，也有常見問題與台灣早療資源。米白紙張、剪紙小孩排成一列的身高尺風格。">
+<meta name="claude:search" content="0 到 6 歲兒童發展資料庫，分成 11 個月齡階段。家長選月齡或輸入生日，就能看里程碑、需要注意的警訊、在家活動與已標好時間的 YouTube 示範影片，也有常見問題與台灣早療資源。白底蠟筆手繪小朋友的繪本風格。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap">
 <style>
-:root{color-scheme:light;--bg:#f7f2e7;--card:#fffdf8;--ink:#2a2833;--sub:#5e5a66;--line:#ddd3c0;--gm:#3b64a0;--fm:#8c6a17;--lc:#6e4f9e;--sa:#b04c58;--tape:#ecd9a6}
+:root{color-scheme:light;--bg:#fff;--card:#fff;--ink:#3b2620;--sub:#6b5650;--line:#e6d9d3;--gm:#2b63ad;--fm:#0c7280;--lc:#b8326c;--sa:#8a4f2a;--red:#d23c4c;--b1:#e3eefb;--b2:#dcf5f8;--b3:#fde6ef;--b4:#f8ebdf;--w1:22px 34px 20px 38px/36px 20px 34px 22px;--w2:14px 22px 13px 24px/22px 13px 21px 14px}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"LXGW WenKai TC","Noto Sans TC","PingFang TC",sans-serif;line-height:1.25;margin:0;text-wrap:balance}
+h1,h2,h3{font-family:"Huninn","Noto Sans TC","PingFang TC",sans-serif;line-height:1.25;margin:0;text-wrap:balance}
 h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:20px}
 p{margin:0}ul,ol{margin:0;padding-left:1.3em}a{color:var(--gm)}
 button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:3px solid var(--gm);outline-offset:2px}
 .wrap{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
-.btn{min-height:44px;padding:8px 18px;border:1.5px solid var(--ink);background:var(--card);border-radius:4px;font-weight:500;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;gap:8px}
-.btn:hover{background:#f1e8d5}.btn.on,.btn.main{background:var(--ink);color:#fff}
+.btn{min-height:44px;padding:8px 18px;border:2px solid var(--ink);background:#fff;border-radius:var(--w2);font-weight:500;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;gap:8px}
+.btn:hover{background:var(--b2)}.btn.on,.btn.main{background:var(--gm);border-color:var(--gm);color:#fff}.btn.main:hover{background:#1f4f90}
 /* 首屏 */
-header{padding-top:clamp(20px,3vw,38px)}
-.top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px 48px;align-items:end}
+header{padding-top:clamp(18px,2.4vw,30px)}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:16px 44px;align-items:center}
+.top>img{width:100%;height:auto;display:block;grid-row:1/3;grid-column:2}
+.top h1 span{color:var(--red)}
 .top p{color:var(--sub);max-width:36em;margin-top:10px}
-.age{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.age{display:flex;flex-wrap:wrap;gap:10px;align-items:end;align-self:start}
 .age label{font-size:14px;color:var(--sub);display:grid;gap:2px}
-input,select{height:46px;border:1.5px solid #a79d8b;border-radius:4px;background:var(--card);padding:0 12px;font-size:16px}
-#ageout{flex-basis:100%;font-size:15px}
+input,select{height:46px;border:2px solid var(--ink);border-radius:var(--w2);background:#fff;padding:0 12px;font-size:16px}
+#ageout{flex-basis:100%;font-size:15px;margin:0}
 #ageout b{font-size:18px}
-.ruler{margin-top:22px;overflow-x:auto;scrollbar-width:thin}
-.ruler>div{display:grid;grid-template-columns:repeat(11,minmax(92px,1fr));min-width:1012px;border-bottom:26px solid var(--tape);position:relative}
-.ruler>div::after{content:"";position:absolute;inset:auto 0 -26px;height:12px;background:repeating-linear-gradient(90deg,#8a7440 0 1.5px,transparent 1.5px calc(100%/66));pointer-events:none}
-.kid{border:0;background:none;padding:6px 2px 0;display:flex;flex-direction:column;justify-content:flex-end;height:206px;align-items:center;position:relative;border-radius:6px 6px 0 0}
-.kid svg{width:100%;height:auto;display:block;overflow:visible}
-.kid span{order:-1;font-weight:700;font-size:15px;line-height:1.3;margin-bottom:auto;padding:4px 8px;border-radius:4px;white-space:nowrap}
-.kid:hover{background:#efe6d3}.kid.on{background:#e4ebf4}.kid.on span{background:var(--gm);color:#fff}
+.ruler{margin-top:14px;overflow-x:auto;scrollbar-width:thin}
+.ruler>div{display:grid;grid-template-columns:repeat(11,minmax(98px,1fr));min-width:1078px;padding-bottom:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='16'%3E%3Cpath d='M0 8q50-5 100-1t100 1 100-2 100 3 100-3 100 2' fill='none' stroke='%233b2620' stroke-width='3.5' stroke-linecap='round'/%3E%3Cpath d='M0 11q75 3 150-1t150 2 150-1 150 0' fill='none' stroke='%233b2620' stroke-width='1.2' opacity='.55'/%3E%3C/svg%3E") bottom/600px 16px repeat-x}
+.kid{border:0;background:none;padding:4px 2px 0;display:flex;flex-direction:column;justify-content:flex-end;height:212px;align-items:center;border-radius:26px 32px 0 0/32px 24px 0 0}
+.kid img{width:auto;max-width:98%;object-fit:contain;object-position:bottom;display:block;transition:translate .18s}
+.kid span{order:-1;font-weight:700;font-size:15px;line-height:1.3;margin-bottom:auto;padding:5px 10px;border-radius:var(--w2);white-space:nowrap}
+.kid:hover img{translate:0 -5px}.kid.on{background:var(--b1)}.kid.on span{background:var(--gm);color:#fff}
 /* 導覽 */
-nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1.5px solid var(--ink)}
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:2px solid var(--line)}
 nav .wrap{display:flex;gap:4px;align-items:center;overflow-x:auto}
 nav a{flex:none;padding:14px 14px 11px;text-decoration:none;color:var(--ink);font-weight:500;border-bottom:4px solid transparent}
-nav a.on{border-color:var(--sa);font-weight:700}
+nav a.on{border-color:var(--red);font-weight:700}
 nav input{margin-left:auto;flex:0 1 250px;min-width:150px;height:42px}
 main{padding-block:clamp(26px,3.5vw,46px) 60px;min-height:70vh}
 section+section{margin-top:clamp(36px,5vw,60px)}
@@ -50,61 +51,62 @@ section+section{margin-top:clamp(36px,5vw,60px)}
 .g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:18px;position:relative}
+.card{background:var(--card);border:2px solid var(--line);border-radius:var(--w1);padding:18px;position:relative}
 .dom{font-weight:700;color:var(--c)}
-.ms h3{color:var(--c);border-bottom:2px solid var(--c);padding-bottom:8px;margin-bottom:6px}
-.ms label{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);cursor:pointer;line-height:1.5}
-.ms label:last-child{border:0}
+.ms{background:var(--k);border-color:transparent}.ms h3{color:var(--c);display:flex;align-items:end;justify-content:space-between;gap:8px;margin-bottom:6px;font-size:22px}.ms h3 img{height:88px;width:auto;margin:-6px 0 0}
+.ms label{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;padding:9px 0;border-top:2px solid #fff;cursor:pointer;line-height:1.5}
 .ms input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--c);padding:0}
 .ms small{display:block;color:var(--sub);font-size:13px}
 .ms small b{color:#9b2f3c;font-weight:500}
-.gm{--c:var(--gm)}.fm{--c:var(--fm)}.lc{--c:var(--lc)}.sa{--c:var(--sa)}
-.flag{background:#f6dfdc;padding:clamp(18px,3vw,30px);border-radius:4px}
+.gm{--c:var(--gm);--k:var(--b1)}.fm{--c:var(--fm);--k:var(--b2)}.lc{--c:var(--lc);--k:var(--b3)}.sa{--c:var(--sa);--k:var(--b4)}
+.band{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 30px;align-items:center;margin-bottom:16px}.hd .band{flex:1 1 620px;margin:0}.sec.askb{background:var(--b3);border-radius:var(--w1);padding:18px clamp(18px,4vw,48px) 0}.ask{position:relative;width:clamp(170px,19vw,230px)}.ask img{width:100%;height:auto;display:block}.ask b{position:absolute;left:78.5%;top:16.5%;translate:-50% -50%;font:700 clamp(26px,3.2vw,38px)/1 "Huninn","Noto Sans TC",sans-serif;color:var(--red)}.flag .sec>img{width:clamp(170px,20vw,250px)}.band>img{height:clamp(120px,15vw,190px);width:auto;max-width:34vw;object-fit:contain}
+.sec{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 30px;align-items:center}.sec>img{width:clamp(180px,27vw,340px);height:auto}
+.flag{background:#fdeceb;padding:clamp(18px,3vw,32px);border-radius:var(--w1)}
 .flag dl{margin:14px 0 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 28px}
-.flag dl>div{border-top:1px solid #d9a9a6;padding:12px 0}
+.flag dl>div{border-top:2px solid #f3c6c5;padding:12px 0}
 .flag dt{font-weight:700}.flag dd{margin:3px 0 0}
 .steps3{counter-reset:s;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 28px;list-style:none;padding:0;margin-top:16px}
-.steps3 li{padding-top:12px;border-top:3px solid var(--ink)}
-.act{padding:0;overflow:hidden;display:flex;flex-direction:column;text-align:left;border:1px solid var(--line);width:100%}
-.act .pic{aspect-ratio:16/9;background:#e6dcc8;position:relative;overflow:hidden;width:100%;display:grid;place-items:center}
+.steps3 li{padding-top:12px;border-top:4px solid var(--red)}
+.act{padding:0;overflow:hidden;display:flex;flex-direction:column;text-align:left;width:100%}
+.act .pic{aspect-ratio:16/9;background:var(--b1);position:relative;overflow:hidden;width:100%;display:grid;place-items:center}
 .act img{width:100%;height:100%;object-fit:cover;display:block}
 .act .pic svg{height:86%}
-.act .pic i{position:absolute;right:8px;bottom:8px;background:#1d1b24e0;color:#fff;font-style:normal;font-size:13px;padding:2px 8px;border-radius:3px}
+.act .pic i{position:absolute;right:8px;bottom:8px;background:#3b2620e6;color:#fff;font-style:normal;font-size:13px;padding:2px 8px;border-radius:3px}
 .act .tx{padding:14px 16px 16px;display:grid;gap:4px}
-.act:hover{border-color:var(--ink)}
+.act .tx{background:var(--k);flex:1;align-content:start}.act:hover{border-color:var(--c)}
 .act h3{font-size:19px}.act p{font-size:15px;color:var(--sub);line-height:1.55}
 .act .dom{font-size:14px}
 .fil{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;align-items:center}
-details{background:var(--card);border:1px solid var(--line);border-radius:4px;margin-bottom:10px}
+details{background:var(--card);border:2px solid var(--line);border-radius:var(--w2);margin-bottom:10px}
 summary{padding:14px 18px;font-weight:700;cursor:pointer;min-height:44px}
 summary small{font-weight:400;color:var(--sub);margin-left:8px;white-space:nowrap}
 details>div{padding:0 18px 18px;display:grid;gap:12px}
-.pro{background:#e4ebf4;padding:12px 14px;border-radius:4px}
+.pro{background:var(--b1);padding:12px 14px;border-radius:var(--w2)}
 .src{font-size:14px;color:var(--sub)}
-dialog{border:0;padding:0;background:var(--card);color:var(--ink);width:min(1080px,96vw);max-height:94vh;border-radius:6px;box-shadow:0 20px 60px #0006;overflow-y:auto}
-dialog::backdrop{background:#241f2bb8}
+dialog{border:0;padding:0;background:var(--card);color:var(--ink);width:min(1080px,96vw);max-height:94vh;border-radius:22px;box-shadow:0 20px 60px #3b262055;overflow-y:auto}
+dialog::backdrop{background:#3b2620a8}
 .dh{position:sticky;top:0;z-index:2;background:var(--card);display:flex;gap:12px;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line)}
 .db{padding:20px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:26px;align-items:start}
-.pl{aspect-ratio:16/9;background:#1d1b24;position:relative;width:100%;border-radius:4px;overflow:hidden;display:block}
+.pl{aspect-ratio:16/9;background:#3b2620;position:relative;width:100%;border-radius:14px;overflow:hidden;display:block}
 .pl iframe,.pl img{width:100%;height:100%;border:0;object-fit:cover;display:block}
-.pl b{position:absolute;inset:auto 0 0;background:#1d1b24e6;color:#fff;padding:10px 14px;font-weight:500}
-.clip{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;text-align:left;width:100%;background:none;border:1px solid var(--line);border-radius:4px;padding:8px;margin-top:8px;line-height:1.45}
-.clip.on{border:2px solid var(--gm);background:#eef2f8;padding:7px}
-.clip img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:3px;display:block}
+.pl b{position:absolute;inset:auto 0 0;background:#3b2620e6;color:#fff;padding:10px 14px;font-weight:500}
+.clip{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;text-align:left;width:100%;background:none;border:2px solid var(--line);border-radius:var(--w2);padding:8px;margin-top:8px;line-height:1.45}
+.clip.on{border-color:var(--gm);background:var(--b1)}
+.clip img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block}
 .clip small{color:var(--sub);display:block;font-size:13px}
-.warn{background:#f6dfdc;padding:12px 14px;border-radius:4px}
+.warn{background:#fdeceb;padding:12px 14px;border-radius:var(--w2)}
 .box{display:grid;gap:14px}.box .btn{justify-content:center}
 .box h3{margin-bottom:4px;font-size:18px}
 .row{display:flex;flex-wrap:wrap;gap:10px}
-.scr{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border:1.5px solid var(--ink);border-radius:4px;overflow:hidden;background:var(--card)}
+.scr{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border:2px solid var(--ink);border-radius:var(--w2);overflow:hidden;background:var(--card)}
 .scr div{padding:12px 10px;border-left:1px solid var(--line);text-align:center}.scr div:first-child{border:0}
 .scr b{display:block;font-size:17px}.scr .on{background:var(--gm);color:#fff}
-footer{background:#e9dfc9;padding:30px 0 50px;font-size:15px}
+footer{background:var(--b1);padding:30px 0 50px;font-size:15px}.fimg{display:block;width:min(330px,62vw);height:auto;margin:10px auto -7px;position:relative}
 footer .wrap{display:grid;gap:10px}
-.empty{padding:36px;text-align:center;border:1.5px dashed #b8ab93;border-radius:4px}
-#toast{position:fixed;left:50%;bottom:24px;translate:-50% 0;background:var(--ink);color:#fff;padding:10px 18px;border-radius:4px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}#toast.on{opacity:1}
-@media(max-width:980px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}.top{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:720px){.g4,.g3,.g2,.flag dl,.steps3,.db{grid-template-columns:minmax(0,1fr)}.scr{grid-template-columns:repeat(3,minmax(0,1fr))}.scr div:nth-child(4){border-left:0}nav .wrap{flex-wrap:wrap;padding-top:8px}nav input{order:-1;flex:1 0 100%;margin:0}nav a{padding:10px 4px 8px;flex:1 0 auto;text-align:center}html{scroll-padding-top:116px}.db{padding:16px}dialog{width:100vw;max-width:100vw;max-height:100dvh;border-radius:0}.kid{height:142px}}
+.empty{padding:36px;text-align:center;border:2px dashed var(--line);border-radius:var(--w1)}
+#toast{position:fixed;left:50%;bottom:24px;translate:-50% 0;background:var(--ink);color:#fff;padding:10px 18px;border-radius:var(--w2);opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}#toast.on{opacity:1}
+@media(max-width:980px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}.top{grid-template-columns:minmax(0,1fr)}.top>img{grid-row:auto;grid-column:1;width:min(560px,100%);margin:auto}}
+@media(max-width:720px){.g4,.g3,.g2,.flag dl,.steps3,.db{grid-template-columns:minmax(0,1fr)}.scr{grid-template-columns:repeat(3,minmax(0,1fr))}.scr div:nth-child(4){border-left:0}nav .wrap{flex-wrap:wrap;padding-top:8px}nav input{order:-1;flex:1 0 100%;margin:0}nav a{padding:10px 4px 8px;flex:1 0 auto;text-align:center}html{scroll-padding-top:116px}.db{padding:16px}dialog{width:100vw;max-width:100vw;max-height:100dvh;border-radius:0}.kid{height:206px}.sec{grid-template-columns:minmax(0,1fr)}.sec>img,.ask{margin:auto}.band{gap:4px 16px}.band>img{height:110px}.ms h3 img{height:76px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{nav,.ruler,.age,.btn,footer,#acts{display:none!important}body{background:#fff;font-size:12px}.g4{grid-template-columns:repeat(2,1fr)}main{padding:0}.card,.flag{break-inside:avoid}}
 </style>
@@ -112,7 +114,8 @@ footer .wrap{display:grid;gap:10px}
 <body>
 <header class="wrap">
  <div class="top">
-  <div><h1>0–6 歲發展資料庫</h1><p>選孩子現在的月齡，看這個階段會什麼、哪些情況要留意，再挑一個活動，跟著影片做。</p></div>
+  <div><h1><span>0–6 歲</span>發展資料庫</h1><p>選孩子現在的月齡，看這個階段會什麼、哪些情況要留意，再挑一個活動，跟著影片做。</p></div>
+  <img src="art/hero.webp" alt="五個小朋友牽著手一起跳" width="1200" height="600">
   <form class="age" id="agef">
    <label>孩子的生日<input type="date" id="bd"></label>
    <label>出生週數<select id="wk"><option value="40">足月（37 週以上）</option></select></label>
@@ -124,9 +127,10 @@ footer .wrap{display:grid;gap:10px}
 </header>
 <nav aria-label="主要分頁"><div class="wrap"><a href="#stage" data-v="stage">里程碑</a><a href="#play" data-v="play">活動影片</a><a href="#faq" data-v="faq">常見問題</a><a href="#help" data-v="help">找資源</a><input type="search" id="q" placeholder="搜尋，例如：爬行、講話" aria-label="搜尋整個資料庫"></div></nav>
 <main class="wrap" id="main"></main>
+<img class="fimg" src="art/family.webp" alt="" loading="lazy">
 <footer><div class="wrap">
  <p><b>這是衛教與觀察工具，不能取代診斷。</b>孩子的發展有個別差異，擔心時請找小兒科、兒童發展聯合評估中心或早療專業人員。</p>
- <p>里程碑整理自國健署《兒童健康手冊》與美國 CDC 檢核表。影片版權屬原作者，本站只連到 YouTube 並標出時間；時間與重點由 AI 輔助整理，活動步驟為職能治療常用做法的整理。</p>
+ <p>里程碑整理自國健署《兒童健康手冊》與美國 CDC 檢核表。影片版權屬原作者，本站只連到 YouTube 並標出時間；插圖以 Gemini 生成；影片時間與重點由 AI 輔助整理，活動步驟為職能治療常用做法的整理。</p>
  <p id="srcs"></p>
 </div></footer>
 <dialog id="dlg" aria-labelledby="dt"></dialog><div id="toast" role="status"></div>
@@ -142,23 +146,9 @@ if(!bi(band))band='b1';
 const T=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`,yt=c=>`https://www.youtube.com/watch?v=${c.v}&t=${c.s}s`;
 const CL=a=>C.filter(c=>c.a===a);
 const toast=t=>{$('toast').textContent=t;$('toast').classList.add('on');setTimeout(()=>$('toast').classList.remove('on'),2200)};
-/* 剪紙小孩：頭、軀幹、四肢的座標；f=衣服顏色 */
-const P=[
- {h:[24,88],t:[36,93,62,94],l:[[62,94,74,84,84,89],[62,94,76,96,88,95]],a:[[40,91,46,78,52,72],[40,93,50,96,58,88]],r:11},
- {h:[24,74],t:[34,88,64,95],l:[[64,95,80,97,92,96]],a:[[36,88,30,97,18,98]],r:11.5},
- {h:[46,50],t:[48,64,52,89],l:[[52,91,72,88,86,95],[52,91,68,96,80,98]],a:[[48,66,34,80,30,97],[48,66,60,80,66,94]],r:12.5},
- {h:[24,58],t:[34,70,66,72],l:[[66,73,68,95,86,97],[66,73,58,95,74,98]],a:[[36,71,30,84,28,98],[36,71,44,84,46,98]],r:12.5},
- {h:[44,34],t:[45,49,47,72],l:[[47,73,42,86,42,99],[47,73,56,86,55,99]],a:[[46,52,60,54,73,56],[46,52,60,60,73,60]],r:12.5,x:'<rect x="72" y="58" width="24" height="42" rx="2" fill="#c9b17c"/><rect x="70" y="55" width="28" height="6" rx="2" fill="#a88d54"/>'},
- {h:[50,28],t:[50,43,50,68],l:[[50,69,40,83,34,97],[50,69,62,82,66,97]],a:[[50,46,34,44,26,32],[50,46,66,44,74,34]],r:12.5},
- {h:[42,24],t:[43,39,46,65],l:[[46,66,42,82,38,98],[46,66,62,76,74,86]],a:[[43,42,30,52,22,46],[43,42,58,50,66,42]],r:12.5,x:'<circle cx="87" cy="90" r="9" fill="#b04c58"/><path d="M79 86q8 5 16 0" stroke="#fff" stroke-width="2" fill="none"/>'},
- {h:[50,14],t:[50,29,50,54],l:[[50,55,38,64,40,80],[50,55,62,64,60,80]],a:[[50,32,34,24,26,10],[50,32,66,24,74,10]],r:12.5,x:'<ellipse cx="50" cy="99" rx="20" ry="3" fill="#2a283322"/>'},
- {h:[50,16],t:[50,31,50,58],l:[[50,59,50,78,50,98],[50,59,66,66,60,80]],a:[[50,34,32,36,14,32],[50,34,68,36,86,32]],r:12},
- {h:[52,10],t:[51,25,48,52],l:[[48,53,54,70,46,88],[48,53,36,64,24,56]],a:[[51,28,66,36,76,26],[51,28,38,38,26,32]],r:12,x:'<path d="M28 99h40M48 99v-1" stroke="#a88d54" stroke-width="3"/>'},
- {h:[50,12],t:[50,27,50,54],l:[[50,55,42,70,44,87],[50,55,58,70,56,87]],a:[[50,30,34,42,22,46],[50,30,66,42,78,46]],r:12,x:'<path d="M22 46C-14 60 10 101 50 100S114 60 78 46" stroke="#b04c58" stroke-width="2.5" fill="none"/>'}];
-const CO=['#8fa9cc','#cfa14a','#b98bb5','#c97a77','#5f86bb','#8c6bb0','#d0a548','#b9606a','#3b64a0','#a98426','#6e4f9e'];
-const kid=n=>{const p=P[n],w=n<4?11:9.5,sk='#e8b994',L=(q,c,z)=>`<polyline points="${q.join(' ')}" fill="none" stroke="${c}" stroke-width="${z}" stroke-linecap="round" stroke-linejoin="round"/>`,[x,y]=p.h,r=p.r,t=p.t;
- return `<svg viewBox="0 0 100 104" aria-hidden="true">${p.x||''}${L(p.a[1]||[],'#d9a47d',w*.72)}${L(p.l[1]||[],'#4a4a63',w)}${L(p.l[0],'#5b5b78',w)}${L(t,CO[n],w*2.1)}${L(p.a[0],sk,w*.74)}<circle cx="${x}" cy="${y}" r="${r}" fill="${sk}"/><path d="M${x-r} ${y-1}a${r} ${r} 0 0 1 ${2*r} 0q-${r*.6} -${r*.55} -${r} -${r*.3}t-${r} ${r*.3}z" fill="#3a2f35"/><circle cx="${x-4}" cy="${y+2}" r="1.3" fill="#2a2833"/><circle cx="${x+4}" cy="${y+2}" r="1.3" fill="#2a2833"/><path d="M${x-3} ${y+6}q3 2.6 6 0" stroke="#2a2833" stroke-width="1.3" fill="none" stroke-linecap="round"/></svg>`};
-const drawKids=()=>{$('kids').innerHTML=B.map((b,n)=>`<button type="button" class="kid ${b.id===band?'on':''}" data-b="${b.id}" aria-pressed="${b.id===band}"><span>${E(b.name)}</span><div style="width:${62+n*3.8}%">${kid(n)}</div></button>`).join('')};
+/* 插圖：Gemini 生成，art/b1…b11 */
+const kid=n=>`<img src="art/b${n+1}.webp" alt="">`,HT=[52,72,88,80,112,118,126,132,138,144,166];
+const drawKids=()=>{$('kids').innerHTML=B.map((b,n)=>`<button type="button" class="kid ${b.id===band?'on':''}" data-b="${b.id}" aria-pressed="${b.id===band}"><span>${E(b.name)}</span><img src="art/b${n+1}.webp" alt="" style="height:${HT[n]}px"></button>`).join('')};
 const actCard=a=>{const c=CL(a.id),v=c[0];return `<button type="button" class="card act ${a.d}" data-a="${a.id}"><div class="pic">${v?`<img loading="lazy" src="thumbs/${v.v}.webp" alt=""><i>${c.length} 段示範，${T(v.s)} 開始</i>`:kid(B.findIndex(b=>b.id===a.b))}</div><div class="tx"><span class="dom">${D[a.d]}・${bi(a.b).name}</span><h3>${E(a.t)}</h3><p>${E(a.g)}</p></div></button>`};
 const faq=f=>`<details id="${f.id}"><summary>${E(f.q)}<small>${E(f.c)}</small></summary><div><p>${E(f.a)}</p><div><b>可以這樣做</b><ul>${f.how.map(x=>`<li>${E(x)}</li>`).join('')}</ul></div><p class="pro"><b>什麼時候找專業：</b>${E(f.pro)}</p><p class="src">資料來源：${f.src.map(k=>S[k][1]?`<a href="${S[k][1]}" target="_blank" rel="noopener">${E(S[k][0])}</a>`:E(S[k][0])).join('、')}</p></div></details>`;
 const SC=[[6,10,'6–10 個月'],[10,18,'10 個月–1 歲半'],[18,24,'1 歲半–2 歲'],[24,36,'2–3 歲'],[36,60,'3–5 歲'],[60,84,'5–未滿 7 歲']];
@@ -166,10 +156,10 @@ const screen=()=>`<div class="scr">${SC.map((s,n)=>`<div class="${age!=null&&age
 const SRC={T:'國健署',C:'CDC',TC:'國健署、CDC'};
 const VW={
 stage(){const b=bi(band),n=B.indexOf(b),as=A.filter(a=>a.b===band),fs=Q.filter(f=>f.f<b.m[1]&&f.t>b.m[0]&&f.t-f.f<60).slice(0,6),cnt=b.ms.filter((m,i)=>done[band+i]).length;
- return `<section><div class="hd"><div><h2>${E(b.name)}：${E(b.focus)}</h2><p class="lead">${E(b.sum)}</p></div><div class="row"><button type="button" class="btn" id="copy">複製觀察紀錄</button>${self===top?'<button type="button" class="btn" id="prt">列印這一頁</button>':''}</div></div>
+ return `<section><div class="hd"><div class="band"><img src="art/b${n+1}.webp" alt=""><div><h2>${E(b.name)}<br>${E(b.focus)}</h2><p class="lead">${E(b.sum)}</p></div></div><div class="row"><button type="button" class="btn" id="copy">複製觀察紀錄</button>${self===top?'<button type="button" class="btn" id="prt">列印這一頁</button>':''}</div></div>
  <p class="sub" id="cnt" style="margin-bottom:12px">看過孩子做到就打勾，目前 ${cnt}／${b.ms.length} 項。勾選只存在這台裝置。</p>
- <div class="g4">${DK.map(d=>`<div class="card ms ${d}"><h3>${D[d]}</h3>${b.ms.map((m,i)=>m[0]!==d?'':`<label><input type="checkbox" id="c-${band}-${i}" data-m="${band+i}" ${done[band+i]?'checked':''}><span>${E(m[1])}<small>${SRC[m[2]]}${m[3]?`・<b>${E(m[3])}還不會要評估</b>`:''}</small></span></label>`).join('')}</div>`).join('')}</div></section>
- <section class="flag"><h2>如果還沒達到，先注意這些</h2><dl>${b.rf.map(r=>`<div><dt>${E(r[0])}${r[2]?'<span title="兒童健康手冊警訊題">＊</span>':''}</dt><dd>${E(r[1])}</dd></div>`).join('')}</dl>${b.rf.some(r=>r[2])?'<p class="src">＊ 兒童健康手冊「家長紀錄事項」列出的警訊題。</p>':''}
+ <div class="g4">${DK.map(d=>`<div class="card ms ${d}"><h3>${D[d]}<img src="art/${d}.webp" alt=""></h3>${b.ms.map((m,i)=>m[0]!==d?'':`<label><input type="checkbox" id="c-${band}-${i}" data-m="${band+i}" ${done[band+i]?'checked':''}><span>${E(m[1])}<small>${SRC[m[2]]}${m[3]?`・<b>${E(m[3])}還不會要評估</b>`:''}</small></span></label>`).join('')}</div>`).join('')}</div></section>
+ <section class="flag"><div class="sec"><div><h2>如果還沒達到，先注意這些</h2><p class="lead">一項還不會，不代表有問題。出現下面的情況，就不要只是等，先找專業確認。</p></div><img src="art/watch.webp" alt=""></div><dl>${b.rf.map(r=>`<div><dt>${E(r[0])}${r[2]?'<span title="兒童健康手冊警訊題">＊</span>':''}</dt><dd>${E(r[1])}</dd></div>`).join('')}</dl>${b.rf.some(r=>r[2])?'<p class="src">＊ 兒童健康手冊「家長紀錄事項」列出的警訊題。</p>':''}
  <ol class="steps3"><li><b>先記錄</b><br>寫下日期，拍一段孩子平常玩的影片。</li><li><b>給機會，再看一次</b><br>每天玩幾分鐘相關活動。有上面的警訊時，不必等練習結果。</li><li><b>直接預約</b><br>帶健保卡、兒童健康手冊和影片去做發展篩檢。<a href="#help">看怎麼預約</a></li></ol>
  <p style="margin-top:14px"><b>任何年齡，原本會的能力不見了</b>（例如會說的話不說了、會走卻不走了），請儘快就醫。</p></section>
  <section id="acts"><div class="hd"><h2>這個階段可以玩什麼</h2><p class="sub">點開看步驟與示範影片</p></div><div class="g3">${as.map(actCard).join('')}</div></section>
@@ -179,8 +169,8 @@ stage(){const b=bi(band),n=B.indexOf(b),as=A.filter(a=>a.b===band),fs=Q.filter(f
 play(){const l=A.filter(a=>(!fd||a.d===fd)&&(!fb||a.b===fb));return `<div class="hd"><div><h2>活動與示範影片</h2><p class="sub">${l.length} 個活動，${l.reduce((s,a)=>s+CL(a.id).length,0)} 段已標好時間的影片</p></div></div>
  <div class="fil"><select id="fb" aria-label="月齡"><option value="">全部月齡</option>${B.map(b=>`<option value="${b.id}" ${fb===b.id?'selected':''}>${b.name}</option>`).join('')}</select>${['',...DK].map(d=>`<button type="button" class="btn ${fd===d?'on':''}" aria-pressed="${fd===d}" data-d="${d}">${d?D[d]:'全部領域'}</button>`).join('')}</div>
  <div class="g3">${l.map(actCard).join('')||'<p class="empty">沒有符合的活動，換個條件試試。</p>'}</div>`},
-faq(){const cs=[...new Set(Q.map(f=>f.c))],l=Q.filter(f=>!fq||f.c===fq);return `<div class="hd"><h2>爸媽常問的 ${Q.length} 個問題</h2></div><div class="fil">${['',...cs].map(c=>`<button type="button" class="btn ${fq===c?'on':''}" aria-pressed="${fq===c}" data-c="${E(c)}">${E(c||'全部')}</button>`).join('')}</div>${l.map(faq).join('')}`},
-help(){return `<section><h2>擔心發展時，照這個順序找人</h2><p class="lead">不需要先有診斷，也不需要先確定是哪一種問題。</p>
+faq(){const cs=[...new Set(Q.map(f=>f.c))],l=Q.filter(f=>!fq||f.c===fq);return `<div class="sec askb" style="margin-bottom:18px"><div><h2>爸媽常問的 ${Q.length} 個問題</h2><p class="lead">每題都有可以在家做的事，以及什麼時候該找專業。</p></div><div class="ask"><img src="art/ask.webp" alt=""><b aria-hidden="true">?</b></div></div><div class="fil">${['',...cs].map(c=>`<button type="button" class="btn ${fq===c?'on':''}" aria-pressed="${fq===c}" data-c="${E(c)}">${E(c||'全部')}</button>`).join('')}</div>${l.map(faq).join('')}`},
+help(){return `<section><div class="sec"><div><h2>擔心發展時，照這個順序找人</h2><p class="lead">不需要先有診斷，也不需要先確定是哪一種問題。</p></div><img src="art/help.webp" alt=""></div>
  <ol class="steps3"><li><h3>先做發展篩檢</h3>未滿 7 歲有 6 次公費兒童發展篩檢，每個年齡區間 1 次。帶健保卡和兒童健康手冊，到有提供服務的小兒科、家醫科院所，去之前先打電話確認。<br><a href="https://www.hpa.gov.tw/Pages/List.aspx?nodeid=4856" target="_blank" rel="noopener">國健署發展篩檢說明</a></li><li><h3>需要時做聯合評估</h3>由醫師與各類治療師、心理、社工等一起評估孩子的能力和需要。<br><a href="https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=1602&pid=548" target="_blank" rel="noopener">查各縣市聯合評估中心</a></li><li><h3>早療與通報轉介</h3>家長可以自己聯絡居住縣市的通報轉介中心，由個管人員協助找療育和補助。<br><a href="https://system.sfaa.gov.tw/cecm/resourceView/index2" target="_blank" rel="noopener">查通報轉介中心</a></li></ol></section>
  <section><h2 style="margin-bottom:14px">6 次公費發展篩檢的時間</h2>${screen()}<p class="sub" style="margin-top:8px">以實際年齡計算。早產兒請先和醫師確認評估時用的年齡。</p></section>
  <section class="g2"><div class="card"><h3>可以馬上打的電話</h3><ul><li>生命危險、抽搐、呼吸困難：<a href="tel:119">119</a></li><li>誤食藥品或化學品：毒藥物諮詢 <a href="tel:0228717121">02-2871-7121</a></li><li>孕產婦與新手爸媽：孕產婦關懷專線 <a href="tel:0800870870">0800-870-870</a></li><li>擔心孩子受傷害，或快要控制不住自己：<a href="tel:113">113</a> 保護專線</li></ul></div>
