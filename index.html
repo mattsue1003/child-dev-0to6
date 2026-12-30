@@ -56,7 +56,7 @@ section+section{margin-top:clamp(36px,5vw,60px)}
 .ms{background:var(--k);border-color:transparent}.ms h3{color:var(--c);display:flex;align-items:end;justify-content:space-between;gap:8px;margin-bottom:6px;font-size:22px}.ms h3 img{height:88px;width:auto;margin:-6px 0 0}
 .ms label{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;padding:9px 0;border-top:2px solid #fff;cursor:pointer;line-height:1.5}
 .ms input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--c);padding:0}
-.try{border:0;background:#fff;color:var(--c);font-size:14px;font-weight:500;line-height:1.4;text-align:left;padding:8px 14px;min-height:36px;border-radius:var(--w2);margin:0 0 12px 34px;display:block}.try:hover{text-decoration:underline}
+.try{border:0;background:#fff;color:var(--c);font-size:14px;font-weight:500;line-height:1.4;text-align:left;padding:8px 14px;min-height:44px;border-radius:var(--w2);margin:0 0 12px 34px;display:block}.try:hover{text-decoration:underline}
 .ms small{display:block;color:var(--sub);font-size:13px}
 .ms small b{color:#9b2f3c;font-weight:500}
 .gm{--c:var(--gm);--k:var(--b1)}.fm{--c:var(--fm);--k:var(--b2)}.lc{--c:var(--lc);--k:var(--b3)}.sa{--c:var(--sa);--k:var(--b4)}
@@ -73,7 +73,7 @@ section+section{margin-top:clamp(36px,5vw,60px)}
 .act img{width:100%;height:100%;object-fit:cover;display:block}
 .act .pic svg{height:86%}
 .act .pic i{position:absolute;right:8px;bottom:8px;background:#3b2620e6;color:#fff;font-style:normal;font-size:13px;padding:2px 8px;border-radius:3px}
-.act .tx{padding:14px 16px 16px;display:grid;gap:4px}
+.act s{text-decoration:none}.act .tx{padding:14px 16px 16px;display:grid;gap:4px}
 .act .tx{background:var(--k);flex:1;align-content:start}.act:hover{border-color:var(--c)}
 .act h3{font-size:19px}.act p{font-size:15px;color:var(--sub);line-height:1.55}
 .act .dom{font-size:14px}
@@ -96,6 +96,10 @@ dialog::backdrop{background:#3b2620a8}
 .clip img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block}
 .clip small{color:var(--sub);display:block;font-size:13px}
 .warn{background:#fdeceb;padding:12px 14px;border-radius:var(--w2)}
+.dh .btn{flex:none}html:has(dialog[open]){overflow:hidden}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}.jump button{min-height:44px;border:0;background:var(--b1);border-radius:var(--w2);padding:6px 16px;font-weight:500}.jump button:hover{background:#d2e3f7}.jump .r{background:#fdeceb}
+#up{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:6;box-shadow:0 4px 14px #3b262033}#up[hidden]{display:none}
+#ageout .btn{margin-top:8px}
 .box{display:grid;gap:14px}.box .btn{justify-content:center}
 .box h3{margin-bottom:4px;font-size:18px}
 .row{display:flex;flex-wrap:wrap;gap:10px}
@@ -107,7 +111,7 @@ footer .wrap{display:grid;gap:10px}
 .empty{padding:36px;text-align:center;border:2px dashed var(--line);border-radius:var(--w1)}
 #toast{position:fixed;left:50%;bottom:24px;translate:-50% 0;background:var(--ink);color:#fff;padding:10px 18px;border-radius:var(--w2);opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}#toast.on{opacity:1}
 @media(max-width:980px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}.top{grid-template-columns:minmax(0,1fr)}.top>img{grid-row:auto;grid-column:1;width:min(560px,100%);margin:auto}}
-@media(max-width:720px){.g4,.g3,.g2,.flag dl,.steps3,.db{grid-template-columns:minmax(0,1fr)}.scr{grid-template-columns:repeat(3,minmax(0,1fr))}.scr div:nth-child(4){border-left:0}nav .wrap{flex-wrap:wrap;padding-top:8px}nav input{order:-1;flex:1 0 100%;margin:0}nav a{padding:10px 4px 8px;flex:1 0 auto;text-align:center}html{scroll-padding-top:116px}.db{padding:16px}dialog{width:100vw;max-width:100vw;max-height:100dvh;border-radius:0}.kid{height:206px}.sec{grid-template-columns:minmax(0,1fr)}.sec>img,.ask{margin:auto}.band{gap:4px 16px}.band>img{height:110px}.ms h3 img{height:76px}}
+@media(max-width:720px){.g4,.g3,.g2,.flag dl,.steps3,.db{grid-template-columns:minmax(0,1fr)}.scr{grid-template-columns:repeat(3,minmax(0,1fr))}.scr div:nth-child(4){border-left:0}nav .wrap{flex-wrap:wrap;padding-top:8px}nav input{order:-1;flex:1 0 100%;margin:0}nav a{padding:10px 4px 8px;flex:1 0 auto;text-align:center}html{scroll-padding-top:64px}nav{top:-53px}.find nav{top:0}.act{display:grid;grid-template-columns:132px minmax(0,1fr)}.act .pic{aspect-ratio:auto;height:100%;min-height:104px}.act .pic i{right:6px;bottom:6px}.act .pic s{display:none}.act .tx{padding:12px 14px}.act h3{font-size:18px}.g3:has(.act){gap:12px}.dh{padding:10px 16px}.dh h2{font-size:22px!important}.db>div:first-child{display:contents}#play{order:1}.box{order:2}.clips{order:3}.db{padding:16px}dialog{width:100vw;max-width:100vw;max-height:100dvh;border-radius:0}.kid{height:206px}.sec{grid-template-columns:minmax(0,1fr)}.sec>img,.ask{margin:auto}.band{gap:4px 16px}.band>img{height:110px}.ms h3 img{height:76px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{nav,.ruler,.age,.btn,footer,#acts{display:none!important}body{background:#fff;font-size:12px}.g4{grid-template-columns:repeat(2,1fr)}main{padding:0}.card,.flag{break-inside:avoid}}
 </style>
@@ -134,8 +138,8 @@ footer .wrap{display:grid;gap:10px}
  <p>里程碑整理自國健署《兒童健康手冊》與美國 CDC 檢核表。影片版權屬原作者，本站只連到 YouTube 並標出時間；插圖以 Gemini 生成；影片時間與重點由 AI 輔助整理，活動步驟為職能治療常用做法的整理。</p>
  <p id="srcs"></p>
 </div></footer>
-<dialog id="dlg" aria-labelledby="dt"></dialog><div id="toast" role="status"></div>
-<script src="data.js?v=03eaa6c1"></script>
+<dialog id="dlg" aria-labelledby="dt"></dialog><button type="button" class="btn" id="up" hidden>換月齡</button><div id="toast" role="status"></div>
+<script src="data.js?v=3c921d38"></script>
 <script>
 {
 const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -150,7 +154,7 @@ const toast=t=>{$('toast').textContent=t;$('toast').classList.add('on');setTimeo
 /* 插圖：Gemini 生成，art/b1…b11 */
 const kid=n=>`<img src="art/b${n+1}.webp" alt="">`,HT=[52,72,88,80,112,118,126,132,138,144,166];
 const drawKids=()=>{$('kids').innerHTML=B.map((b,n)=>`<button type="button" class="kid ${b.id===band?'on':''}" data-b="${b.id}" aria-pressed="${b.id===band}"><span>${E(b.name)}</span><img src="art/b${n+1}.webp" alt="" style="height:${HT[n]}px"></button>`).join('')};
-const actCard=a=>{const c=CL(a.id),v=c[0];return `<button type="button" class="card act ${a.d}" data-a="${a.id}"><div class="pic">${v?`<img loading="lazy" src="thumbs/${v.v}.webp" alt=""><i>${c.length} 段示範，${T(v.s)} 開始</i>`:kid(B.findIndex(b=>b.id===a.b))}</div><div class="tx"><span class="dom">${D[a.d]}・${bi(a.b).name}</span><h3>${E(a.t)}</h3><p>${E(a.g)}</p></div></button>`};
+const actCard=a=>{const c=CL(a.id),v=c[0];return `<button type="button" class="card act ${a.d}" data-a="${a.id}"><div class="pic">${v?`<img loading="lazy" src="thumbs/${v.v}.webp" alt=""><i>${c.length} 段示範<s>，${T(v.s)} 開始</s></i>`:kid(B.findIndex(b=>b.id===a.b))}</div><div class="tx"><span class="dom">${D[a.d]}・${bi(a.b).name}</span><h3>${E(a.t)}</h3><p>${E(a.g)}</p></div></button>`};
 const faq=f=>`<details id="${f.id}"><summary>${E(f.q)}<small>${E(f.c)}</small></summary><div><p>${E(f.a)}</p><div><b>可以這樣做</b><ul>${f.how.map(x=>`<li>${E(x)}</li>`).join('')}</ul></div><p class="pro"><b>什麼時候找專業：</b>${E(f.pro)}</p><p class="src">資料來源：${f.src.map(k=>S[k][1]?`<a href="${S[k][1]}" target="_blank" rel="noopener">${E(S[k][0])}</a>`:E(S[k][0])).join('、')}</p></div></details>`;
 const SC=[[6,10,'6–10 個月'],[10,18,'10 個月–1 歲半'],[18,24,'1 歲半–2 歲'],[24,36,'2–3 歲'],[36,60,'3–5 歲'],[60,84,'5–未滿 7 歲']];
 const screen=()=>`<div class="scr">${SC.map((s,n)=>`<div class="${age!=null&&age>=s[0]&&age<s[1]?'on':''}">第 ${n+1} 次<b>${s[2]}</b></div>`).join('')}</div>`;
@@ -158,14 +162,15 @@ const SRC={T:'國健署',C:'CDC',TC:'國健署、CDC'};
 const VW={
 stage(){const b=bi(band),n=B.indexOf(b),as=A.filter(a=>a.b===band),fs=Q.filter(f=>f.f<b.m[1]&&f.t>b.m[0]&&f.t-f.f<60).slice(0,8),cnt=b.ms.filter((m,i)=>done[band+i]).length;
  return `<section><div class="hd"><div class="band"><img src="art/b${n+1}.webp" alt=""><div><h2>${E(b.name)}<br>${E(b.focus)}</h2><p class="lead">${E(b.sum)}</p></div></div><div class="row"><button type="button" class="btn" id="copy">複製觀察紀錄</button><a class="btn" href="sheets/${b.id}.pdf" target="_blank" rel="noopener">A4 觀察紀錄（PDF）</a></div></div>
+ <div class="jump"><button type="button" class="r" data-j="warn">注意警訊</button><button type="button" data-j="acts">${as.length} 個活動</button><button type="button" data-j="safe">安全與健檢</button>${fs.length?'<button type="button" data-j="ask">常見問題</button>':''}</div>
  <p class="sub" id="cnt" style="margin-bottom:12px">看過孩子做到就打勾，目前 ${cnt}／${b.ms.length} 項。勾選只存在這台裝置。</p>
- <div class="g4">${DK.map(d=>`<div class="card ms ${d}"><h3>${D[d]}<img src="art/${d}.webp" alt=""></h3>${b.ms.map((m,i)=>m[0]!==d?'':`<label><input type="checkbox" id="c-${band}-${i}" data-m="${band+i}" ${done[band+i]?'checked':''}><span>${E(m[1])}<small>${SRC[m[2]]}${m[3]?`・<b>${E(m[3])}還不會要評估</b>`:''}</small></span></label>${m[4]?`<button type="button" class="try" ${m[4][0]==='a'?`data-a="${m[4]}">練這個：${E(A.find(a=>a.id===m[4]).t)}`:`data-f="${m[4]}">怎麼留意聽力`}</button>`:''}`).join('')}</div>`).join('')}</div></section>
- <section class="flag"><div class="sec"><div><h2>如果還沒達到，先注意這些</h2><p class="lead">一項還不會，不代表有問題。出現下面的情況，就不要只是等，先找專業確認。</p></div><img src="art/watch.webp" alt=""></div><dl>${b.rf.map(r=>`<div><dt>${E(r[0])}${r[2]?'<span title="兒童健康手冊警訊題">＊</span>':''}</dt><dd>${E(r[1])}</dd></div>`).join('')}</dl>${b.rf.some(r=>r[2])?'<p class="src">＊ 兒童健康手冊「家長紀錄事項」列出的警訊題。</p>':''}
+ <div class="g4">${DK.map(d=>`<div class="card ms ${d}"><h3>${D[d]}<img src="art/${d}.webp" alt=""></h3>${b.ms.map((m,i)=>m[0]!==d?'':`<label><input type="checkbox" id="c-${band}-${i}" data-m="${band+i}" ${done[band+i]?'checked':''}><span>${E(m[1])}<small>${SRC[m[2]]}${m[3]?`・<b>${E(m[3])}${m[3].includes('評估')?'':'還不會要評估'}</b>`:''}</small></span></label>${m[4]?`<button type="button" class="try" ${m[4][0]==='a'?`data-a="${m[4]}">練這個：${E(A.find(a=>a.id===m[4]).t)}`:`data-f="${m[4]}">怎麼留意聽力`}</button>`:''}`).join('')}</div>`).join('')}</div></section>
+ <section class="flag" id="warn"><div class="sec"><div><h2>如果還沒達到，先注意這些</h2><p class="lead">一項還不會，不代表有問題。出現下面的情況，就不要只是等，先找專業確認。</p></div><img src="art/watch.webp" alt=""></div><dl>${b.rf.map(r=>`<div><dt>${E(r[0])}${r[2]?'<span title="兒童健康手冊警訊題">＊</span>':''}</dt><dd>${E(r[1])}</dd></div>`).join('')}</dl>${b.rf.some(r=>r[2])?'<p class="src">＊ 兒童健康手冊「家長紀錄事項」列出的警訊題。</p>':''}
  <ol class="steps3"><li><b>先記錄</b><br>寫下日期，拍一段孩子平常玩的影片。</li><li><b>給機會，再看一次</b><br>每天玩幾分鐘相關活動。有上面的警訊時，不必等練習結果。</li><li><b>直接預約</b><br>帶健保卡、兒童健康手冊和影片去做發展篩檢。<a href="#help">看怎麼預約</a></li></ol>
  <p style="margin-top:14px"><b>任何年齡，原本會的能力不見了</b>（例如會說的話不說了、會走卻不走了），請儘快就醫。</p></section>
  <section id="acts"><div class="hd"><h2>這個階段可以玩什麼</h2><p class="sub">點開看步驟與示範影片</p></div><div class="g3">${as.map(actCard).join('')}</div></section>
- <section class="g2"><div class="card"><h3>居家安全</h3><ul>${b.safe.map(x=>`<li>${E(x)}</li>`).join('')}</ul>${n>1?`<button type="button" class="btn" data-f="${Q.find(f=>f.q.includes('噎到')).id}" style="margin-top:10px">噎到了怎麼辦</button>`:''}</div><div class="card"><h3>這時候的健檢</h3><p>${E(b.chk)}</p><p class="sub">健檢和發展篩檢是兩件事，可以請院所安排同一天做。</p></div></section>
- ${fs.length?`<section><h2 style="margin-bottom:16px">這個階段常問</h2>${fs.map(faq).join('')}</section>`:''}
+ <section class="g2" id="safe"><div class="card"><h3>居家安全</h3><ul>${b.safe.map(x=>`<li>${E(x)}</li>`).join('')}</ul>${n>1?`<button type="button" class="btn" data-f="${Q.find(f=>f.q.includes('噎到')).id}" style="margin-top:10px">噎到了怎麼辦</button>`:''}</div><div class="card"><h3>這時候的健檢</h3><p>${E(b.chk)}</p><p class="sub">健檢和發展篩檢是兩件事，可以請院所安排同一天做。</p></div></section>
+ ${fs.length?`<section id="ask"><h2 style="margin-bottom:16px">這個階段常問</h2>${fs.map(faq).join('')}</section>`:''}
  <section class="row" style="justify-content:space-between">${n?`<button type="button" class="btn" data-b="${B[n-1].id}">上一階段：${B[n-1].name}</button>`:'<span></span>'}${n<10?`<button type="button" class="btn" data-b="${B[n+1].id}">下一階段：${B[n+1].name}</button>`:''}</section>`},
 play(){const l=A.filter(a=>(!fd||a.d===fd)&&(!fb||a.b===fb));return `<div class="hd"><div><h2>活動與示範影片</h2><p class="sub">${l.length} 個活動，${l.reduce((s,a)=>s+CL(a.id).length,0)} 段已標好時間的影片</p></div></div>
  <div class="fil"><select id="fb" aria-label="月齡"><option value="">全部月齡</option>${B.map(b=>`<option value="${b.id}" ${fb===b.id?'selected':''}>${b.name}</option>`).join('')}</select>${['',...DK].map(d=>`<button type="button" class="btn ${fd===d?'on':''}" aria-pressed="${fd===d}" data-d="${d}">${d?D[d]:'全部領域'}</button>`).join('')}</div>
@@ -178,35 +183,40 @@ help(){return `<section><div class="sec"><div><h2>擔心發展時，照這個順
  <div class="card"><h3>更多早療資源</h3><ul><li><a href="https://system.sfaa.gov.tw/cecm/" target="_blank" rel="noopener">線上發展檢核表</a>（社家署）</li><li><a href="https://system.sfaa.gov.tw/cecm/resourceView/detail2?qtype1=2&qtype2=3" target="_blank" rel="noopener">社區療育據點</a></li><li><a href="https://www.mohw.gov.tw/cp-88-238-1.html" target="_blank" rel="noopener">衛福部早期療育說明</a></li><li>療育交通與訓練費補助：原則為低收入戶每月 6,000 元、非低收入戶每月 4,000 元，資格與金額以縣市公告為準。</li></ul></div></section>
  <section class="card"><h3>給托育、幼教與醫療人員</h3><ul><li><b>A4 觀察紀錄</b>：每個月齡一張，可以列印給家長或帶去看診。${B.map(b=>`<a href="sheets/${b.id}.pdf" target="_blank" rel="noopener">${b.name}</a>`).join('、')}，或<a href="sheets/all.pdf" target="_blank" rel="noopener">全部 11 張</a>。</li><li>托育機構、幼兒園、醫療院所等發現疑似發展遲緩兒童，應在一週內通報居住地直轄市、縣（市）主管機關。家長也可以比照通報。<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0050179" target="_blank" rel="noopener">看通報辦法</a></li><li>和家長談時先說看到的事，例如「點名時，他三次都沒有轉頭」，再談下一步。避免直接說診斷名稱。</li><li>本站同時列出國健署與 CDC 的項目。國健署的「正常時程」是 50% 兒童做到的年齡，「警訊時程」是 90%；CDC 選的是 75% 以上兒童會做到的項目，兩者年齡不會完全相同。</li><li>這份清單不是標準化工具，篩檢與評估仍要用正式量表。</li></ul></section>`},
 find(){const nm=s=>s.toLowerCase().replace(/講話|講/g,'說').replace(/說話/g,'說').replace(/尿布/g,'尿').replace(/爬行/g,'爬').replace(/喝奶|吃奶/g,'奶').replace(/專注力/g,'專心').replace(/生氣|發脾氣|哭鬧/g,'鬧'),w=nm($('q').value.trim()).split(/\s+/),hit=s=>{const n=nm(s);return w.every(x=>n.includes(x))};
- const as=A.filter(a=>hit([a.t,a.g,a.m,...a.st,D[a.d],bi(a.b).name,...CL(a.id).map(c=>c.w+V[c.v].t)].join(' '))),qs=Q.filter(f=>hit([f.q,f.a,...f.how,f.c].join(' '))),ms=B.flatMap(b=>[...b.ms.filter(m=>hit(m[1])).map(m=>[b,m[1],D[m[0]]]),...b.rf.filter(r=>hit(r[0]+r[1])).map(r=>[b,r[0],'警訊'])]);
+ const as=A.filter(a=>hit([a.t,a.g,a.m,...a.st,D[a.d],bi(a.b).name,...CL(a.id).map(c=>c.w+V[c.v].t)].join(' '))),qs=Q.filter(f=>hit([f.q,f.a,...f.how,f.pro,f.c].join(' '))),ms=B.flatMap(b=>[...b.ms.filter(m=>hit(m[1])).map(m=>[b,m[1],D[m[0]]]),...b.rf.filter(r=>hit(r[0]+r[1])).map(r=>[b,r[0],'警訊'])]);
  return `<div class="hd"><h2>搜尋「${E($('q').value.trim())}」</h2><button type="button" class="btn" id="clr">清除搜尋</button></div>${as.length+qs.length+ms.length?'':'<p class="empty">找不到。試試短一點的詞，例如「爬」「湯匙」「睡」。</p>'}
  ${ms.length?`<section><h3>里程碑與警訊（${ms.length}）</h3><ul>${ms.map(m=>`<li><a href="#${m[0].id}">${E(m[0].name)}</a>・${m[2]}：${E(m[1])}</li>`).join('')}</ul></section>`:''}
  ${as.length?`<section><h3 style="margin-bottom:12px">活動（${as.length}）</h3><div class="g3">${as.map(actCard).join('')}</div></section>`:''}${qs.length?`<section><h3 style="margin-bottom:12px">常見問題（${qs.length}）</h3>${qs.map(faq).join('')}</section>`:''}`}};
-const draw=()=>{const f=$('q').value.trim();$('main').innerHTML=VW[f?'find':view]();document.querySelectorAll('nav a').forEach(a=>{const o=!f&&a.dataset.v===view;a.classList.toggle('on',o);o?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});drawKids()};
-const setBand=(b,go)=>{band=b;sv('band',b);view='stage';$('q').value='';if(location.hash!=='#'+b)history.replaceState(null,'','#'+b);draw();const k=document.querySelector('.kid.on'),r=k.closest('.ruler');r.scrollTo({left:k.offsetLeft-r.clientWidth/2+k.offsetWidth/2});if(go)document.querySelector('nav').scrollIntoView()};
+const draw=()=>{const f=$('q').value.trim();$('main').innerHTML=VW[f?'find':view]();document.body.classList.toggle('find',!!f);document.querySelectorAll('nav a').forEach(a=>{const o=!f&&a.dataset.v===view;a.classList.toggle('on',o);o?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});drawKids()};
+const nav=document.querySelector('nav'),toMain=()=>scrollTo({top:$('main').offsetTop-nav.offsetHeight-(parseFloat(getComputedStyle(nav).top)||0)}),low=()=>$('main').getBoundingClientRect().top>innerHeight*.75;
+const setBand=(b,go)=>{band=b;sv('band',b);view='stage';$('q').value='';if(location.hash!=='#'+b)history.replaceState(null,'','#'+b);draw();const k=document.querySelector('.kid.on'),r=k.closest('.ruler');r.scrollTo({left:k.offsetLeft-r.clientWidth/2+k.offsetWidth/2});if(go)toMain()};
 /* 活動視窗 */
 let cur=null;
 const showClip=c=>{cur=c;const v=V[c.v],box=$('play');box.innerHTML=EMBED&&!v.x?`<div class="pl"><iframe src="https://www.youtube-nocookie.com/embed/${c.v}?start=${c.s}&end=${c.e}&autoplay=1&rel=0&playsinline=1" title="${E(v.t)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`:`<a class="pl" href="${yt(c)}" target="_blank" rel="noopener"><img src="thumbs/${c.v}.webp" alt=""><b>在 YouTube 從 ${T(c.s)} 開始看</b></a>`;
  box.innerHTML+=`<h3 style="margin-top:12px">${E(v.t)}</h3><p>${E(c.w)}</p><b>跟著做的關鍵</b><ul>${c.k.map(x=>`<li>${E(x)}</li>`).join('')}</ul>${v.w?`<p class="warn" style="margin-top:10px"><b>看影片時注意：</b>${E(v.w)}</p>`:''}<p class="src" style="margin-top:8px">${E(v.ch)}（${E([v.sp,v.co].filter(x=>x&&x!=='不明').join('・')||'來源身分未標示')}）・${T(c.s)}–${T(c.e)}　<a href="${yt(c)}" target="_blank" rel="noopener">到 YouTube 看</a></p>`;
  document.querySelectorAll('.clip').forEach(x=>x.classList.toggle('on',x.dataset.k===c.id))};
 const open_=id=>{const a=A.find(x=>x.id===id);if(!a)return;const cs=CL(id),d=$('dlg');
- d.innerHTML=`<div class="dh ${a.d}"><div><span class="dom">${D[a.d]}・${bi(a.b).name}</span><h2 id="dt" style="font-size:26px">${E(a.t)}</h2></div><button type="button" class="btn" id="x">關閉</button></div><div class="db"><div><div id="play">${cs.length?'':'<p class="empty">這個活動還沒有找到合適的示範影片，請照右邊的步驟做。</p>'}</div>${cs.length>1?`<h3 style="margin-top:18px">${cs.length} 段示範</h3>`+cs.map(c=>`<button type="button" class="clip" data-k="${c.id}"><img loading="lazy" src="thumbs/${c.v}.webp" alt=""><span>${E(c.w)}<small>${T(c.s)}–${T(c.e)}・${E(V[c.v].ch)}（${E(V[c.v].co)}）</small></span></button>`).join(''):''}</div>
- <div class="box"><div><h3>練什麼</h3><p>${E(a.g)}</p></div><div><h3>準備</h3><p>${E(a.m)}</p></div><div><h3>步驟</h3><ol>${a.st.map(x=>`<li>${E(x)}</li>`).join('')}</ol></div><div><h3>太難或太簡單時</h3><p>${E(a.x)}</p></div><p class="warn"><b>安全：</b>${E(a.s)}</p><button type="button" class="btn" id="cplink">複製這個活動的步驟</button></div></div>`;
+ d.innerHTML=`<div class="dh ${a.d}"><div><span class="dom">${D[a.d]}・${bi(a.b).name}</span><h2 id="dt" style="font-size:26px">${E(a.t)}</h2></div><button type="button" class="btn" id="x">關閉</button></div><div class="db"><div><div id="play">${cs.length?'':'<p class="empty">這個活動還沒有找到合適的示範影片，請照右邊的步驟做。</p>'}</div>${cs.length>1?`<div class="clips"><h3 style="margin-top:18px">${cs.length} 段示範</h3>`+cs.map(c=>`<button type="button" class="clip" data-k="${c.id}"><img loading="lazy" src="thumbs/${c.v}.webp" alt=""><span>${E(c.w)}<small>${T(c.s)}–${T(c.e)}・${E(V[c.v].ch)}（${E(V[c.v].co)}）</small></span></button>`).join('')+'</div>':''}</div>
+ <div class="box"><div><h3>練什麼</h3><p>${E(a.g)}</p></div><div><h3>準備</h3><p>${E(a.m)}</p></div><div><h3>步驟</h3><ol>${a.st.map(x=>`<li>${E(x)}</li>`).join('')}</ol></div><div><h3>太難或太簡單時</h3><p>${E(a.x)}</p></div><p class="warn"><b>安全：</b>${E(a.s)}</p><button type="button" class="btn" id="cplink">複製這個活動的步驟</button><button type="button" class="btn" id="share">分享這個活動</button></div></div>`;
  d.dataset.a=id;if(!d.open)d.showModal();d.scrollTop=0;if(cs[0])showClip(cs[0])};
-$('dlg').addEventListener('close',()=>{$('dlg').innerHTML='';if(/^#a\d\d$/.test(location.hash))history.replaceState(null,'','#'+(view==='stage'?band:view))});
+let pushed=false,skip=false;
+$('dlg').addEventListener('close',()=>{$('dlg').innerHTML='';if(pushed){pushed=false;skip=true;history.back();setTimeout(()=>{skip=false},600)}else if(/^#a\d\d$/.test(location.hash))history.replaceState(null,'','#'+(view==='stage'?band:view))});
 const copy=(t,m)=>navigator.clipboard.writeText(t).then(()=>toast(m),()=>toast('這個瀏覽器不允許複製'));
 document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(e.target===$('dlg'))return $('dlg').close();if(!t)return;const s=t.dataset;
- if(s.b)setBand(s.b,!t.classList.contains('kid'));
- else if(s.a){history.replaceState(null,'','#'+s.a);open_(s.a)}
- else if(s.f){view='faq';fq='';$('q').value='';history.replaceState(null,'','#faq');draw();const f=$(s.f);f.open=true;f.scrollIntoView({block:'start'})}
- else if(s.k)showClip(C.find(c=>c.id===s.k));
+ if(s.b)setBand(s.b,!t.classList.contains('kid')||low());
+ else if(s.j)$(s.j).scrollIntoView();
+ else if(s.a){history.pushState(null,'','#'+s.a);pushed=true;open_(s.a)}
+ else if(s.f){if(location.hash==='#'+s.f)route();else location.hash=s.f}
+ else if(s.k){showClip(C.find(c=>c.id===s.k));$('dlg').scrollTo({top:0})}
  else if('d' in s){fd=s.d;draw()}else if('c' in s){fq=s.c;draw()}
+ else if(t.id==='up')(view==='stage'&&!$('q').value.trim()?document.querySelector('.ruler'):document.querySelector('header')).scrollIntoView();
+ else if(t.id==='share'){const a=A.find(x=>x.id===$('dlg').dataset.a),url='https://mattsue1003.github.io/child-dev-0to6/#'+a.id,cp=()=>copy(`${a.t}（${bi(a.b).name}）\n${url}`,'已複製連結，可以貼給家人');if(navigator.share)navigator.share({title:a.t,text:`${a.t}（${bi(a.b).name}）`,url}).catch(e=>{if(e.name!=='AbortError')cp()});else cp()}
  else if(t.id==='x')$('dlg').close();else if(t.id==='clr'){$('q').value='';draw()}
  else if(t.id==='cplink'){const a=A.find(x=>x.id===$('dlg').dataset.a);copy(`${a.t}（${bi(a.b).name}）\n${a.g}\n準備：${a.m}\n${a.st.map((x,i)=>i+1+'. '+x).join('\n')}\n安全：${a.s}${CL(a.id).map(c=>`\n影片：${V[c.v].t} ${yt(c)}`).join('')}`,'已複製步驟')}
  else if(t.id==='copy'){const b=bi(band),l=o=>b.ms.filter((m,i)=>!!done[band+i]===o).map(m=>'・'+m[1]).join('\n')||'（無）',n=new Date();copy(`發展觀察紀錄 ${n.getFullYear()}/${n.getMonth()+1}/${n.getDate()}\n階段：${b.name}\n\n已看到：\n${l(true)}\n\n還沒看到：\n${l(false)}\n\n我擔心的事：\n`,'已複製，可貼給醫師或老師')}
 });
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset.m){done[t.dataset.m]=t.checked;sv('done',done);const b=bi(band);$('cnt').textContent=`看過孩子做到就打勾，目前 ${b.ms.filter((m,i)=>done[band+i]).length}／${b.ms.length} 項。勾選只存在這台裝置。`}else if(t.id==='fb'){fb=t.value;draw()}});
-$('q').addEventListener('input',draw);
+$('q').addEventListener('input',()=>{draw();if(scrollY>$('main').offsetTop)toMain()});$('q').addEventListener('keydown',e=>{if(e.key==='Enter')$('q').blur()});
 /* 月齡計算 */
 const pad=n=>String(n).padStart(2,'0'),iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const mon=(b,t)=>{let m=(t.getFullYear()-b.getFullYear())*12+t.getMonth()-b.getMonth();const last=new Date(t.getFullYear(),t.getMonth()+1,0).getDate();if(t.getDate()<Math.min(b.getDate(),last))m--;return m};
@@ -217,10 +227,11 @@ const calc=go=>{const v=$('bd').value;if(!v){if(go)$('ageout').textContent='請�
  if(b>now)return $('ageout').textContent='生日不能晚於今天。';sv('bd',v);sv('wk',String(w));age=a;let use=a,x='';
  if(w<37&&a<24){use=Math.max(0,mon(new Date(y,m-1,d+(40-w)*7),now));x=`，矯正年齡 <b>${say(use)}</b>（2 歲前用矯正年齡看發展）`}
  const o=B.find(z=>use>=z.m[0]&&use<z.m[1]),s=SC.findIndex(z=>a>=z[0]&&a<z[1]);
- $('ageout').innerHTML=`現在 <b>${say(a)}</b>${x}。${s>=0?`可做第 ${s+1} 次公費發展篩檢。`:a<6?'滿 6 個月後可做第 1 次公費發展篩檢。':''}${o?'':'已超過本站的年齡範圍。'}`;if(o&&go)setBand(o.id,false);else if(go)draw()};
+ $('ageout').innerHTML=`現在 <b>${say(a)}</b>${x}。${s>=0?`可做第 ${s+1} 次公費發展篩檢。`:a<6?'滿 6 個月後可做第 1 次公費發展篩檢。':''}${o?`<br><button type="button" class="btn" data-b="${o.id}">看 ${o.name} 的內容</button>`:'已超過本站的年齡範圍。'}`;if(o&&go)setBand(o.id,false);else if(go)draw()};
 $('agef').addEventListener('submit',e=>{e.preventDefault();calc(true)});
-const route=()=>{const h=location.hash.slice(1);if(bi(h))return setBand(h,false);if(/^a\d\d$/.test(h)){const a=A.find(x=>x.id===h);if(a){band=a.b;view='stage';draw();return open_(h)}}if(VW[h]&&h!=='find'){view=h;$('q').value='';draw();if(scrollY>document.querySelector('nav').offsetTop)document.querySelector('nav').scrollIntoView()}else draw()};
-addEventListener('hashchange',()=>{if($('dlg').open)$('dlg').close();route()});
+const route=()=>{const h=location.hash.slice(1);if(bi(h))return setBand(h,false);if(/^a\d\d$/.test(h)){const a=A.find(x=>x.id===h);if(a){band=a.b;view='stage';draw();return open_(h)}}if(/^q\d\d$/.test(h)&&Q.some(f=>f.id===h)){view='faq';fq='';$('q').value='';draw();$(h).open=true;return $(h).scrollIntoView()}if(VW[h]&&h!=='find'){view=h;$('q').value='';draw();if(scrollY>$('main').offsetTop)toMain()}else draw()};
+addEventListener('hashchange',()=>{if(skip){skip=false;return}const h=location.hash.slice(1);if($('dlg').open){pushed=false;$('dlg').close();if(!h||h===band||h===view)return}route()});
+const upd=()=>{$('up').hidden=scrollY<$('main').offsetTop+300;$('up').textContent=view==='stage'&&!$('q').value.trim()?'換月齡':'回到上面'};addEventListener('scroll',upd,{passive:true});
 $('srcs').innerHTML='資料來源：'+Object.values(S).filter(s=>s[1]).map(s=>`<a href="${s[1]}" target="_blank" rel="noopener">${E(s[0])}</a>`).join('、');
 calc(false);route();
 }
