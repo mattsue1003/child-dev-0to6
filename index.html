@@ -56,6 +56,7 @@ section+section{margin-top:clamp(36px,5vw,60px)}
 .ms{background:var(--k);border-color:transparent}.ms h3{color:var(--c);display:flex;align-items:end;justify-content:space-between;gap:8px;margin-bottom:6px;font-size:22px}.ms h3 img{height:88px;width:auto;margin:-6px 0 0}
 .ms label{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;padding:9px 0;border-top:2px solid #fff;cursor:pointer;line-height:1.5}
 .ms input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--c);padding:0}
+.try{border:0;background:#fff;color:var(--c);font-size:14px;font-weight:500;line-height:1.4;text-align:left;padding:8px 14px;min-height:36px;border-radius:var(--w2);margin:0 0 12px 34px;display:block}.try:hover{text-decoration:underline}
 .ms small{display:block;color:var(--sub);font-size:13px}
 .ms small b{color:#9b2f3c;font-weight:500}
 .gm{--c:var(--gm);--k:var(--b1)}.fm{--c:var(--fm);--k:var(--b2)}.lc{--c:var(--lc);--k:var(--b3)}.sa{--c:var(--sa);--k:var(--b4)}
@@ -155,15 +156,15 @@ const SC=[[6,10,'6–10 個月'],[10,18,'10 個月–1 歲半'],[18,24,'1 歲半
 const screen=()=>`<div class="scr">${SC.map((s,n)=>`<div class="${age!=null&&age>=s[0]&&age<s[1]?'on':''}">第 ${n+1} 次<b>${s[2]}</b></div>`).join('')}</div>`;
 const SRC={T:'國健署',C:'CDC',TC:'國健署、CDC'};
 const VW={
-stage(){const b=bi(band),n=B.indexOf(b),as=A.filter(a=>a.b===band),fs=Q.filter(f=>f.f<b.m[1]&&f.t>b.m[0]&&f.t-f.f<60).slice(0,6),cnt=b.ms.filter((m,i)=>done[band+i]).length;
- return `<section><div class="hd"><div class="band"><img src="art/b${n+1}.webp" alt=""><div><h2>${E(b.name)}<br>${E(b.focus)}</h2><p class="lead">${E(b.sum)}</p></div></div><div class="row"><button type="button" class="btn" id="copy">複製觀察紀錄</button>${self===top?'<button type="button" class="btn" id="prt">列印這一頁</button>':''}</div></div>
+stage(){const b=bi(band),n=B.indexOf(b),as=A.filter(a=>a.b===band),fs=Q.filter(f=>f.f<b.m[1]&&f.t>b.m[0]&&f.t-f.f<60).slice(0,8),cnt=b.ms.filter((m,i)=>done[band+i]).length;
+ return `<section><div class="hd"><div class="band"><img src="art/b${n+1}.webp" alt=""><div><h2>${E(b.name)}<br>${E(b.focus)}</h2><p class="lead">${E(b.sum)}</p></div></div><div class="row"><button type="button" class="btn" id="copy">複製觀察紀錄</button><a class="btn" href="sheets/${b.id}.pdf" target="_blank" rel="noopener">A4 觀察紀錄（PDF）</a></div></div>
  <p class="sub" id="cnt" style="margin-bottom:12px">看過孩子做到就打勾，目前 ${cnt}／${b.ms.length} 項。勾選只存在這台裝置。</p>
- <div class="g4">${DK.map(d=>`<div class="card ms ${d}"><h3>${D[d]}<img src="art/${d}.webp" alt=""></h3>${b.ms.map((m,i)=>m[0]!==d?'':`<label><input type="checkbox" id="c-${band}-${i}" data-m="${band+i}" ${done[band+i]?'checked':''}><span>${E(m[1])}<small>${SRC[m[2]]}${m[3]?`・<b>${E(m[3])}還不會要評估</b>`:''}</small></span></label>`).join('')}</div>`).join('')}</div></section>
+ <div class="g4">${DK.map(d=>`<div class="card ms ${d}"><h3>${D[d]}<img src="art/${d}.webp" alt=""></h3>${b.ms.map((m,i)=>m[0]!==d?'':`<label><input type="checkbox" id="c-${band}-${i}" data-m="${band+i}" ${done[band+i]?'checked':''}><span>${E(m[1])}<small>${SRC[m[2]]}${m[3]?`・<b>${E(m[3])}還不會要評估</b>`:''}</small></span></label>${m[4]?`<button type="button" class="try" ${m[4][0]==='a'?`data-a="${m[4]}">練這個：${E(A.find(a=>a.id===m[4]).t)}`:`data-f="${m[4]}">怎麼留意聽力`}</button>`:''}`).join('')}</div>`).join('')}</div></section>
  <section class="flag"><div class="sec"><div><h2>如果還沒達到，先注意這些</h2><p class="lead">一項還不會，不代表有問題。出現下面的情況，就不要只是等，先找專業確認。</p></div><img src="art/watch.webp" alt=""></div><dl>${b.rf.map(r=>`<div><dt>${E(r[0])}${r[2]?'<span title="兒童健康手冊警訊題">＊</span>':''}</dt><dd>${E(r[1])}</dd></div>`).join('')}</dl>${b.rf.some(r=>r[2])?'<p class="src">＊ 兒童健康手冊「家長紀錄事項」列出的警訊題。</p>':''}
  <ol class="steps3"><li><b>先記錄</b><br>寫下日期，拍一段孩子平常玩的影片。</li><li><b>給機會，再看一次</b><br>每天玩幾分鐘相關活動。有上面的警訊時，不必等練習結果。</li><li><b>直接預約</b><br>帶健保卡、兒童健康手冊和影片去做發展篩檢。<a href="#help">看怎麼預約</a></li></ol>
  <p style="margin-top:14px"><b>任何年齡，原本會的能力不見了</b>（例如會說的話不說了、會走卻不走了），請儘快就醫。</p></section>
  <section id="acts"><div class="hd"><h2>這個階段可以玩什麼</h2><p class="sub">點開看步驟與示範影片</p></div><div class="g3">${as.map(actCard).join('')}</div></section>
- <section class="g2"><div class="card"><h3>居家安全</h3><ul>${b.safe.map(x=>`<li>${E(x)}</li>`).join('')}</ul></div><div class="card"><h3>這時候的健檢</h3><p>${E(b.chk)}</p><p class="sub">健檢和發展篩檢是兩件事，可以請院所安排同一天做。</p></div></section>
+ <section class="g2"><div class="card"><h3>居家安全</h3><ul>${b.safe.map(x=>`<li>${E(x)}</li>`).join('')}</ul>${n>1?`<button type="button" class="btn" data-f="${Q.find(f=>f.q.includes('噎到')).id}" style="margin-top:10px">噎到了怎麼辦</button>`:''}</div><div class="card"><h3>這時候的健檢</h3><p>${E(b.chk)}</p><p class="sub">健檢和發展篩檢是兩件事，可以請院所安排同一天做。</p></div></section>
  ${fs.length?`<section><h2 style="margin-bottom:16px">這個階段常問</h2>${fs.map(faq).join('')}</section>`:''}
  <section class="row" style="justify-content:space-between">${n?`<button type="button" class="btn" data-b="${B[n-1].id}">上一階段：${B[n-1].name}</button>`:'<span></span>'}${n<10?`<button type="button" class="btn" data-b="${B[n+1].id}">下一階段：${B[n+1].name}</button>`:''}</section>`},
 play(){const l=A.filter(a=>(!fd||a.d===fd)&&(!fb||a.b===fb));return `<div class="hd"><div><h2>活動與示範影片</h2><p class="sub">${l.length} 個活動，${l.reduce((s,a)=>s+CL(a.id).length,0)} 段已標好時間的影片</p></div></div>
@@ -175,7 +176,7 @@ help(){return `<section><div class="sec"><div><h2>擔心發展時，照這個順
  <section><h2 style="margin-bottom:14px">6 次公費發展篩檢的時間</h2>${screen()}<p class="sub" style="margin-top:8px">以實際年齡計算。早產兒請先和醫師確認評估時用的年齡。</p></section>
  <section class="g2"><div class="card"><h3>可以馬上打的電話</h3><ul><li>生命危險、抽搐、呼吸困難：<a href="tel:119">119</a></li><li>誤食藥品或化學品：毒藥物諮詢 <a href="tel:0228717121">02-2871-7121</a></li><li>孕產婦與新手爸媽：孕產婦關懷專線 <a href="tel:0800870870">0800-870-870</a></li><li>擔心孩子受傷害，或快要控制不住自己：<a href="tel:113">113</a> 保護專線</li></ul></div>
  <div class="card"><h3>更多早療資源</h3><ul><li><a href="https://system.sfaa.gov.tw/cecm/" target="_blank" rel="noopener">線上發展檢核表</a>（社家署）</li><li><a href="https://system.sfaa.gov.tw/cecm/resourceView/detail2?qtype1=2&qtype2=3" target="_blank" rel="noopener">社區療育據點</a></li><li><a href="https://www.mohw.gov.tw/cp-88-238-1.html" target="_blank" rel="noopener">衛福部早期療育說明</a></li><li>療育交通與訓練費補助：原則為低收入戶每月 6,000 元、非低收入戶每月 4,000 元，資格與金額以縣市公告為準。</li></ul></div></section>
- <section class="card"><h3>給托育、幼教與醫療人員</h3><ul><li>托育機構、幼兒園、醫療院所等發現疑似發展遲緩兒童，應在一週內通報居住地直轄市、縣（市）主管機關。家長也可以比照通報。<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0050179" target="_blank" rel="noopener">看通報辦法</a></li><li>和家長談時先說看到的事，例如「點名時，他三次都沒有轉頭」，再談下一步。避免直接說診斷名稱。</li><li>本站同時列出國健署與 CDC 的項目。國健署的「正常時程」是 50% 兒童做到的年齡，「警訊時程」是 90%；CDC 選的是 75% 以上兒童會做到的項目，兩者年齡不會完全相同。</li><li>這份清單不是標準化工具，篩檢與評估仍要用正式量表。</li></ul></section>`},
+ <section class="card"><h3>給托育、幼教與醫療人員</h3><ul><li><b>A4 觀察紀錄</b>：每個月齡一張，可以列印給家長或帶去看診。${B.map(b=>`<a href="sheets/${b.id}.pdf" target="_blank" rel="noopener">${b.name}</a>`).join('、')}，或<a href="sheets/all.pdf" target="_blank" rel="noopener">全部 11 張</a>。</li><li>托育機構、幼兒園、醫療院所等發現疑似發展遲緩兒童，應在一週內通報居住地直轄市、縣（市）主管機關。家長也可以比照通報。<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0050179" target="_blank" rel="noopener">看通報辦法</a></li><li>和家長談時先說看到的事，例如「點名時，他三次都沒有轉頭」，再談下一步。避免直接說診斷名稱。</li><li>本站同時列出國健署與 CDC 的項目。國健署的「正常時程」是 50% 兒童做到的年齡，「警訊時程」是 90%；CDC 選的是 75% 以上兒童會做到的項目，兩者年齡不會完全相同。</li><li>這份清單不是標準化工具，篩檢與評估仍要用正式量表。</li></ul></section>`},
 find(){const nm=s=>s.toLowerCase().replace(/講話|講/g,'說').replace(/說話/g,'說').replace(/尿布/g,'尿').replace(/爬行/g,'爬').replace(/喝奶|吃奶/g,'奶').replace(/專注力/g,'專心').replace(/生氣|發脾氣|哭鬧/g,'鬧'),w=nm($('q').value.trim()).split(/\s+/),hit=s=>{const n=nm(s);return w.every(x=>n.includes(x))};
  const as=A.filter(a=>hit([a.t,a.g,a.m,...a.st,D[a.d],bi(a.b).name,...CL(a.id).map(c=>c.w+V[c.v].t)].join(' '))),qs=Q.filter(f=>hit([f.q,f.a,...f.how,f.c].join(' '))),ms=B.flatMap(b=>[...b.ms.filter(m=>hit(m[1])).map(m=>[b,m[1],D[m[0]]]),...b.rf.filter(r=>hit(r[0]+r[1])).map(r=>[b,r[0],'警訊'])]);
  return `<div class="hd"><h2>搜尋「${E($('q').value.trim())}」</h2><button type="button" class="btn" id="clr">清除搜尋</button></div>${as.length+qs.length+ms.length?'':'<p class="empty">找不到。試試短一點的詞，例如「爬」「湯匙」「睡」。</p>'}
@@ -197,9 +198,10 @@ const copy=(t,m)=>navigator.clipboard.writeText(t).then(()=>toast(m),()=>toast('
 document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(e.target===$('dlg'))return $('dlg').close();if(!t)return;const s=t.dataset;
  if(s.b)setBand(s.b,!t.classList.contains('kid'));
  else if(s.a){history.replaceState(null,'','#'+s.a);open_(s.a)}
+ else if(s.f){view='faq';fq='';$('q').value='';history.replaceState(null,'','#faq');draw();const f=$(s.f);f.open=true;f.scrollIntoView({block:'start'})}
  else if(s.k)showClip(C.find(c=>c.id===s.k));
  else if('d' in s){fd=s.d;draw()}else if('c' in s){fq=s.c;draw()}
- else if(t.id==='x')$('dlg').close();else if(t.id==='clr'){$('q').value='';draw()}else if(t.id==='prt')print();
+ else if(t.id==='x')$('dlg').close();else if(t.id==='clr'){$('q').value='';draw()}
  else if(t.id==='cplink'){const a=A.find(x=>x.id===$('dlg').dataset.a);copy(`${a.t}（${bi(a.b).name}）\n${a.g}\n準備：${a.m}\n${a.st.map((x,i)=>i+1+'. '+x).join('\n')}\n安全：${a.s}${CL(a.id).map(c=>`\n影片：${V[c.v].t} ${yt(c)}`).join('')}`,'已複製步驟')}
  else if(t.id==='copy'){const b=bi(band),l=o=>b.ms.filter((m,i)=>!!done[band+i]===o).map(m=>'・'+m[1]).join('\n')||'（無）',n=new Date();copy(`發展觀察紀錄 ${n.getFullYear()}/${n.getMonth()+1}/${n.getDate()}\n階段：${b.name}\n\n已看到：\n${l(true)}\n\n還沒看到：\n${l(false)}\n\n我擔心的事：\n`,'已複製，可貼給醫師或老師')}
 });
