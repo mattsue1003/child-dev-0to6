@@ -100,6 +100,8 @@ dialog::backdrop{background:#3b2620a8}
 .jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}.jump button{min-height:44px;border:0;background:var(--b1);border-radius:var(--w2);padding:6px 16px;font-weight:500}.jump button:hover{background:#d2e3f7}.jump .r{background:#fdeceb}
 #up{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:6;box-shadow:0 4px 14px #3b262033}#up[hidden]{display:none}
 #ageout .btn{margin-top:8px}
+#who{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px}#who button{min-height:44px;border:2px solid var(--line);background:#fff;color:inherit;border-radius:var(--w2);padding:5px 16px;font:inherit;font-size:16px;cursor:pointer}#who small{margin-left:6px;color:var(--sub);font-size:14px}#who .on{border-color:var(--ink);background:var(--b1)}#who #addk{border-style:dashed}
+#delk{border:0;background:none;color:var(--sub);font:inherit;font-size:14px;text-decoration:underline;min-height:44px;padding:0;cursor:pointer}#delk[hidden]{display:none}
 .box{display:grid;gap:14px}.box .btn{justify-content:center}
 .box h3{margin-bottom:4px;font-size:18px}
 .row{display:flex;flex-wrap:wrap;gap:10px}
@@ -122,10 +124,13 @@ footer .wrap{display:grid;gap:10px}
   <div><h1><span>0–6 歲</span>發展資料庫</h1><p>選孩子現在的月齡，看這個階段會什麼、哪些情況要留意，再挑一個活動，跟著影片做。</p></div>
   <img src="art/hero.webp" alt="五個小朋友牽著手一起跳" width="1200" height="600">
   <form class="age" id="agef">
+   <div id="who" role="group" aria-label="選擇孩子"></div>
+   <label>小名（可不填）<input type="text" id="nm" maxlength="8" autocomplete="off" placeholder="例如：妹妹"></label>
    <label>孩子的生日<input type="date" id="bd"></label>
    <label>出生週數<select id="wk"><option value="40">足月（37 週以上）</option></select></label>
    <button class="btn main">找到月齡</button>
-   <p id="ageout" aria-live="polite">生日只留在這台裝置，不會上傳。</p>
+   <p id="ageout" aria-live="polite">小名和生日只留在這台裝置，不會上傳。</p>
+   <button type="button" id="delk" hidden>移除這個孩子</button>
   </form>
  </div>
  <div class="ruler"><div id="kids" role="group" aria-label="選擇月齡"></div></div>
@@ -146,8 +151,13 @@ const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'
 const {D,B,A,S,Q,V,C}=DB, DK=Object.keys(D), bi=id=>B.find(b=>b.id===id);
 const EMBED=/(^|\.)github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
 const sv=(k,v)=>{try{localStorage.setItem('cd06-'+k,JSON.stringify(v))}catch(e){}},ld=(k,d)=>{try{return JSON.parse(localStorage.getItem('cd06-'+k))??d}catch(e){return d}};
-let band=ld('band','b1'),view='stage',done=ld('done',{}),fd='',fb='',fq='',age=null;
+let band=ld('band','b1'),view='stage',ks=ld('kids',null),ki=ld('kidi',0),fd='',fb='',fq='',age=null;
 if(!bi(band))band='b1';
+/* 孩子們：舊版只有一個孩子，第一次開啟時把原本的生日與勾選搬過來 */
+if(!Array.isArray(ks)||!ks.length)ks=[{n:'',bd:ld('bd',''),wk:ld('wk','40'),done:ld('done',{})}];
+ks.forEach(k=>{k.done=k.done||{}});if(!ks[ki])ki=0;
+let done=ks[ki].done;
+const svk=()=>{sv('kids',ks);sv('kidi',ki)},kn=i=>ks[i].n||`孩子 ${i+1}`,who=()=>ks.length>1||ks[ki].n?kn(ki)+'':'';
 const T=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`,yt=c=>`https://www.youtube.com/watch?v=${c.v}&t=${c.s}s`;
 const CL=a=>C.filter(c=>c.a===a);
 const toast=t=>{$('toast').textContent=t;$('toast').classList.add('on');setTimeout(()=>$('toast').classList.remove('on'),2200)};
@@ -163,7 +173,7 @@ const VW={
 stage(){const b=bi(band),n=B.indexOf(b),as=A.filter(a=>a.b===band),fs=Q.filter(f=>f.f<b.m[1]&&f.t>b.m[0]&&f.t-f.f<60).slice(0,8),cnt=b.ms.filter((m,i)=>done[band+i]).length;
  return `<section><div class="hd"><div class="band"><img src="art/b${n+1}.webp" alt=""><div><h2>${E(b.name)}<br>${E(b.focus)}</h2><p class="lead">${E(b.sum)}</p></div></div><div class="row"><button type="button" class="btn" id="copy">複製觀察紀錄</button><a class="btn" href="sheets/${b.id}.pdf" target="_blank" rel="noopener">A4 觀察紀錄（PDF）</a></div></div>
  <div class="jump"><button type="button" class="r" data-j="warn">注意警訊</button><button type="button" data-j="acts">${as.length} 個活動</button><button type="button" data-j="safe">安全與健檢</button>${fs.length?'<button type="button" data-j="ask">常見問題</button>':''}</div>
- <p class="sub" id="cnt" style="margin-bottom:12px">看過孩子做到就打勾，目前 ${cnt}／${b.ms.length} 項。勾選只存在這台裝置。</p>
+ <p class="sub" id="cnt" style="margin-bottom:12px">看過孩子做到就打勾，${who()}目前 ${cnt}／${b.ms.length} 項。勾選只存在這台裝置。</p>
  <div class="g4">${DK.map(d=>`<div class="card ms ${d}"><h3>${D[d]}<img src="art/${d}.webp" alt=""></h3>${b.ms.map((m,i)=>m[0]!==d?'':`<label><input type="checkbox" id="c-${band}-${i}" data-m="${band+i}" ${done[band+i]?'checked':''}><span>${E(m[1])}<small>${SRC[m[2]]}${m[3]?`・<b>${E(m[3])}${m[3].includes('評估')?'':'還不會要評估'}</b>`:''}</small></span></label>${m[4]?`<button type="button" class="try" ${m[4][0]==='a'?`data-a="${m[4]}">練這個：${E(A.find(a=>a.id===m[4]).t)}`:`data-f="${m[4]}">怎麼留意聽力`}</button>`:''}`).join('')}</div>`).join('')}</div></section>
  <section class="flag" id="warn"><div class="sec"><div><h2>如果還沒達到，先注意這些</h2><p class="lead">一項還不會，不代表有問題。出現下面的情況，就不要只是等，先找專業確認。</p></div><img src="art/watch.webp" alt=""></div><dl>${b.rf.map(r=>`<div><dt>${E(r[0])}${r[2]?'<span title="兒童健康手冊警訊題">＊</span>':''}</dt><dd>${E(r[1])}</dd></div>`).join('')}</dl>${b.rf.some(r=>r[2])?'<p class="src">＊ 兒童健康手冊「家長紀錄事項」列出的警訊題。</p>':''}
  <ol class="steps3"><li><b>先記錄</b><br>寫下日期，拍一段孩子平常玩的影片。</li><li><b>給機會，再看一次</b><br>每天玩幾分鐘相關活動。有上面的警訊時，不必等練習結果。</li><li><b>直接預約</b><br>帶健保卡、兒童健康手冊和影片去做發展篩檢。<a href="#help">看怎麼預約</a></li></ol>
@@ -213,27 +223,35 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(e.
  else if(t.id==='share'){const a=A.find(x=>x.id===$('dlg').dataset.a),url='https://mattsue1003.github.io/child-dev-0to6/#'+a.id,cp=()=>copy(`${a.t}（${bi(a.b).name}）\n${url}`,'已複製連結，可以貼給家人');if(navigator.share)navigator.share({title:a.t,text:`${a.t}（${bi(a.b).name}）`,url}).catch(e=>{if(e.name!=='AbortError')cp()});else cp()}
  else if(t.id==='x')$('dlg').close();else if(t.id==='clr'){$('q').value='';draw()}
  else if(t.id==='cplink'){const a=A.find(x=>x.id===$('dlg').dataset.a);copy(`${a.t}（${bi(a.b).name}）\n${a.g}\n準備：${a.m}\n${a.st.map((x,i)=>i+1+'. '+x).join('\n')}\n安全：${a.s}${CL(a.id).map(c=>`\n影片：${V[c.v].t} ${yt(c)}`).join('')}`,'已複製步驟')}
- else if(t.id==='copy'){const b=bi(band),l=o=>b.ms.filter((m,i)=>!!done[band+i]===o).map(m=>'・'+m[1]).join('\n')||'（無）',n=new Date();copy(`發展觀察紀錄 ${n.getFullYear()}/${n.getMonth()+1}/${n.getDate()}\n階段：${b.name}\n\n已看到：\n${l(true)}\n\n還沒看到：\n${l(false)}\n\n我擔心的事：\n`,'已複製，可貼給醫師或老師')}
+ else if(t.id==='copy'){const b=bi(band),l=o=>b.ms.filter((m,i)=>!!done[band+i]===o).map(m=>'・'+m[1]).join('\n')||'（無）',n=new Date();copy(`發展觀察紀錄${who()?`（${who()}）`:''} ${n.getFullYear()}/${n.getMonth()+1}/${n.getDate()}\n階段：${b.name}\n\n已看到：\n${l(true)}\n\n還沒看到：\n${l(false)}\n\n我擔心的事：\n`,'已複製，可貼給醫師或老師')}
 });
-document.addEventListener('change',e=>{const t=e.target;if(t.dataset.m){done[t.dataset.m]=t.checked;sv('done',done);const b=bi(band);$('cnt').textContent=`看過孩子做到就打勾，目前 ${b.ms.filter((m,i)=>done[band+i]).length}／${b.ms.length} 項。勾選只存在這台裝置。`}else if(t.id==='fb'){fb=t.value;draw()}});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.m){done[t.dataset.m]=t.checked;svk();const b=bi(band);$('cnt').textContent=`看過孩子做到就打勾，${E(who())}目前 ${b.ms.filter((m,i)=>done[band+i]).length}／${b.ms.length} 項。勾選只存在這台裝置。`}else if(t.id==='fb'){fb=t.value;draw()}});
 $('q').addEventListener('input',()=>{draw();if(scrollY>$('main').offsetTop)toMain()});$('q').addEventListener('keydown',e=>{if(e.key==='Enter')$('q').blur()});
 /* 月齡計算 */
 const pad=n=>String(n).padStart(2,'0'),iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const mon=(b,t)=>{let m=(t.getFullYear()-b.getFullYear())*12+t.getMonth()-b.getMonth();const last=new Date(t.getFullYear(),t.getMonth()+1,0).getDate();if(t.getDate()<Math.min(b.getDate(),last))m--;return m};
 const say=m=>m<24?`${m} 個月`:`${Math.floor(m/12)} 歲${m%12?` ${m%12} 個月`:''}`;
 for(let w=36;w>=22;w--)$('wk').add(new Option(`早產 ${w} 週`,w));
-$('bd').max=iso(new Date());$('bd').value=ld('bd','');$('wk').value=ld('wk','40');
+$('bd').max=iso(new Date());
 const calc=go=>{const v=$('bd').value;if(!v){if(go)$('ageout').textContent='請先選生日。';return}const [y,m,d]=v.split('-').map(Number),b=new Date(y,m-1,d),now=new Date(),w=+$('wk').value,a=mon(b,now);
- if(b>now)return $('ageout').textContent='生日不能晚於今天。';sv('bd',v);sv('wk',String(w));age=a;let use=a,x='';
+ if(b>now)return $('ageout').textContent='生日不能晚於今天。';ks[ki].bd=v;ks[ki].wk=String(w);svk();drawWho();age=a;let use=a,x='';
  if(w<37&&a<24){use=Math.max(0,mon(new Date(y,m-1,d+(40-w)*7),now));x=`，矯正年齡 <b>${say(use)}</b>（2 歲前用矯正年齡看發展）`}
  const o=B.find(z=>use>=z.m[0]&&use<z.m[1]),s=SC.findIndex(z=>a>=z[0]&&a<z[1]);
  $('ageout').innerHTML=`現在 <b>${say(a)}</b>${x}。${s>=0?`可做第 ${s+1} 次公費發展篩檢。`:a<6?'滿 6 個月後可做第 1 次公費發展篩檢。':''}${o?`<br><button type="button" class="btn" data-b="${o.id}">看 ${o.name} 的內容</button>`:'已超過本站的年齡範圍。'}`;if(o&&go)setBand(o.id,false);else if(go)draw()};
+const ageOf=k=>{if(!k.bd)return '';const [y,m,d]=k.bd.split('-').map(Number),a=mon(new Date(y,m-1,d),new Date());return a>=0?say(a):''};
+const drawWho=()=>{$('who').innerHTML=ks.map((k,i)=>`<button type="button" class="${i===ki?'on':''}" data-w="${i}" aria-pressed="${i===ki}">${E(kn(i))}${ageOf(k)?`<small>${ageOf(k)}</small>`:''}</button>`).join('')+(ks.length<6?'<button type="button" id="addk">＋ 再加一個孩子</button>':'');$('delk').hidden=ks.length<2};
+const useKid=(i,go)=>{ki=i;const k=ks[i];done=k.done;svk();$('nm').value=k.n;$('bd').value=k.bd;$('wk').value=k.wk||'40';age=null;drawWho();if(k.bd)calc(go);else{$('ageout').textContent='小名和生日只留在這台裝置，不會上傳。';if(go)draw()}};
+$('nm').addEventListener('input',()=>{ks[ki].n=$('nm').value.trim();svk();drawWho();if(view==='stage'&&!$('q').value.trim())draw()});
+$('agef').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.w!=null)useKid(+t.dataset.w,true);
+ else if(t.id==='addk'){ks.push({n:'',bd:'',wk:'40',done:{}});useKid(ks.length-1,true);$('bd').focus()}
+ else if(t.id==='delk'&&confirm(`要移除「${kn(ki)}」嗎？這個孩子的生日和勾選紀錄會一起刪除，無法復原。`)){ks.splice(ki,1);useKid(Math.max(0,ki-1),true)}});
 $('agef').addEventListener('submit',e=>{e.preventDefault();calc(true)});
 const route=()=>{const h=location.hash.slice(1);if(bi(h))return setBand(h,false);if(/^a\d\d$/.test(h)){const a=A.find(x=>x.id===h);if(a){band=a.b;view='stage';draw();return open_(h)}}if(/^q\d\d$/.test(h)&&Q.some(f=>f.id===h)){view='faq';fq='';$('q').value='';draw();$(h).open=true;return $(h).scrollIntoView()}if(VW[h]&&h!=='find'){view=h;$('q').value='';draw();if(scrollY>$('main').offsetTop)toMain()}else draw()};
 addEventListener('hashchange',()=>{if(skip){skip=false;return}const h=location.hash.slice(1);if($('dlg').open){pushed=false;$('dlg').close();if(!h||h===band||h===view)return}route()});
 const upd=()=>{$('up').hidden=scrollY<$('main').offsetTop+300;$('up').textContent=view==='stage'&&!$('q').value.trim()?'換月齡':'回到上面'};addEventListener('scroll',upd,{passive:true});
 $('srcs').innerHTML='資料來源：'+Object.values(S).filter(s=>s[1]).map(s=>`<a href="${s[1]}" target="_blank" rel="noopener">${E(s[0])}</a>`).join('、');
-calc(false);route();
+useKid(ki,false);route();
 }
 </script>
 </body>
