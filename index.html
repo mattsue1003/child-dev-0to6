@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>0–6 歲發展資料庫</title>
-<meta name="claude:search" content="0 到 6 歲兒童發展資料庫，分成 11 個月齡階段。家長選月齡或輸入生日，就能看里程碑、需要注意的警訊、在家活動與已標好時間的 YouTube 示範影片，也有常見問題與台灣早療資源。白底蠟筆手繪小朋友的繪本風格。">
+<meta name="claude:search" content="0–6 歲兒童發展資料庫：依月齡看發展里程碑、警訊、活動影片與常見問題，並用地圖找全台公園、親子景點和活動，可以篩選、收藏與導航。蠟筆小朋友插畫風格，給家長與托育、早療人員使用。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap">
 <style>
@@ -116,6 +116,27 @@ footer .wrap{display:grid;gap:10px}
 @media(max-width:720px){.g4,.g3,.g2,.flag dl,.steps3,.db{grid-template-columns:minmax(0,1fr)}.scr{grid-template-columns:repeat(3,minmax(0,1fr))}.scr div:nth-child(4){border-left:0}nav .wrap{flex-wrap:wrap;padding-top:8px}nav input{order:-1;flex:1 0 100%;margin:0}nav a{padding:10px 4px 8px;flex:1 0 auto;text-align:center}html{scroll-padding-top:64px}nav{top:-53px}.find nav{top:0}.act{display:grid;grid-template-columns:132px minmax(0,1fr)}.act .pic{aspect-ratio:auto;height:100%;min-height:104px}.act .pic i{right:6px;bottom:6px}.act .pic s{display:none}.act .tx{padding:12px 14px}.act h3{font-size:18px}.g3:has(.act){gap:12px}.dh{padding:10px 16px}.dh h2{font-size:22px!important}.db>div:first-child{display:contents}#play{order:1}.box{order:2}.clips{order:3}.db{padding:16px}dialog{width:100vw;max-width:100vw;max-height:100dvh;border-radius:0}.kid{height:206px}.sec{grid-template-columns:minmax(0,1fr)}.sec>img,.ask{margin:auto}.band{gap:4px 16px}.band>img{height:110px}.ms h3 img{height:76px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{nav,.ruler,.age,.btn,footer,#acts{display:none!important}body{background:#fff;font-size:12px}.g4{grid-template-columns:repeat(2,1fr)}main{padding:0}.card,.flag{break-inside:avoid}}
+</style><link rel="stylesheet" href="map/leaflet.css"><style>/* 去哪玩 */
+.go .ruler,.go .fimg,.go nav input,.go #agef,.go .top p{display:none}.go .top{grid-template-columns:minmax(0,1fr) auto;align-items:end}.go .top>img{grid-row:1;grid-column:2;width:min(210px,34vw);margin:0}.go .top h1{font-size:clamp(24px,3vw,34px)}.go main{padding-top:22px}
+.gt{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.gt .btn i{font-style:normal;font-size:14px;opacity:.85}
+.gf{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.gf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.gf select,.gf input,.gf .btn{width:100%;justify-content:center}
+.gm2{border:0;background:none;margin:0}.gm2 summary{padding:8px 0;min-height:44px;display:flex;align-items:center;gap:8px;color:var(--gm)}.gm2>div{padding:0 0 10px;gap:8px}
+.chs{display:flex;flex-wrap:wrap;gap:7px;align-items:center}.chs>b{flex:0 0 5.2em;font-size:15px}.ch{min-height:44px;border:2px solid var(--line);background:#fff;border-radius:var(--w2);padding:5px 14px;font-size:15px}.ch[aria-pressed=true]{background:var(--b1);border-color:var(--gm);font-weight:700}
+.gw{display:grid;grid-template:'fx map' auto 'gs map' auto 'ls map' 1fr/minmax(0,1fr) minmax(0,1.05fr);gap:0 24px;align-items:start}#gfx{grid-area:fx}#gs{grid-area:gs}#gls{grid-area:ls}.gmap{grid-area:map}.gm2 summary{list-style:none}.gm2 summary::-webkit-details-marker{display:none}.gm2 summary::after{content:'＋'}.gm2[open] summary::after{content:'－'}
+.gmap{position:sticky;top:70px;height:calc(100vh - 96px);min-height:420px;border:2px solid var(--ink);border-radius:var(--w1);overflow:hidden;background:var(--b2);isolation:isolate}
+.gmap .leaflet-container{width:100%;height:100%;background:#dcf0f6;font:inherit}.gmap .leaflet-control-attribution{font-size:11px}
+.pin{border-radius:50% 50% 50% 4px;rotate:-45deg;border:2px solid #fff;box-shadow:0 1px 5px #3b262077;background:var(--gm)}.pin.s{background:var(--lc)}.pin.e{background:var(--red)}.pin.ap{border-style:dashed;border-color:var(--ink)}.pin.on{outline:4px solid #ffd34d}
+.cl{display:grid;place-items:center;border-radius:50%;background:#fff;border:3px solid var(--gm);font-weight:700;color:var(--ink);font-size:14px;box-shadow:0 1px 6px #3b262044}
+.gl{display:grid;gap:10px}.gi{display:grid;grid-template-columns:minmax(0,1fr) 48px;border:2px solid var(--line);border-radius:var(--w2);background:#fff}.gi:hover{border-color:var(--gm)}
+.gi>button{border:0;background:none;text-align:left;padding:12px 4px 12px 16px;line-height:1.5}.gi h3{font-size:18px}.gi p{font-size:15px;color:var(--sub)}.gi .tg{margin-top:5px}
+.tg{display:flex;flex-wrap:wrap;gap:5px}.tg span{background:var(--b1);border-radius:8px;padding:1px 9px;font-size:14px}.tg .i{background:var(--b3)}.tg .w{background:#fdeceb;color:#9b2f3c;font-weight:500}.tg .d{background:var(--b4)}
+.hb{display:grid;place-items:center;min-height:48px;min-width:44px;border:0;background:none;padding:0}.hb svg{width:26px;height:26px;fill:none;stroke:var(--red);stroke-width:2}.hb[aria-pressed=true] svg{fill:var(--red)}
+.gd{padding:18px 20px 24px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start}.gd iframe{width:100%;height:min(54vh,430px);border:2px solid var(--ink);border-radius:var(--w2);display:block}.gd .nomap{height:200px;display:grid;place-items:center;text-align:center;padding:20px;border:2px dashed var(--line);border-radius:var(--w2);background:var(--b2)}
+.gd dl{margin:0;display:grid;gap:10px}.gd dt{font-weight:700;font-size:15px}.gd dd{margin:0}.gb{display:grid;gap:14px}.gb .row .btn{flex:1 1 auto;justify-content:center}
+#gs{margin:12px 0;font-weight:500}
+@media(max-width:900px){.gw{grid-template:'fx' auto 'map' auto 'gs' auto 'ls' auto/minmax(0,1fr)}.gmap{position:relative;top:0;height:44vh;min-height:300px;margin-top:4px}.gd{grid-template-columns:minmax(0,1fr);padding:14px 16px 24px}.gd iframe{height:38vh}}
+@media(max-width:720px){.go nav{top:0}.go nav .wrap{padding-top:0}.go header{padding-top:10px}.go .top>img{width:112px}.gt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.gt .btn{padding:6px 2px;justify-content:center;flex-direction:column;gap:0;line-height:1.3;font-size:15px}.gf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.gf select,.gf input,.gf .btn{width:100%;max-width:none;justify-content:center;padding-inline:10px}.chs>b{flex-basis:100%}.gt+*{margin-top:0}}
+@media(max-width:480px){.go .top h1{font-size:21px;white-space:nowrap}.go .top{gap:10px}}
 </style>
 </head>
 <body>
@@ -135,7 +156,7 @@ footer .wrap{display:grid;gap:10px}
  </div>
  <div class="ruler"><div id="kids" role="group" aria-label="選擇月齡"></div></div>
 </header>
-<nav aria-label="主要分頁"><div class="wrap"><a href="#stage" data-v="stage">里程碑</a><a href="#play" data-v="play">活動影片</a><a href="#faq" data-v="faq">常見問題</a><a href="#help" data-v="help">找資源</a><input type="search" id="q" placeholder="搜尋，例如：爬行、講話" aria-label="搜尋整個資料庫"></div></nav>
+<nav aria-label="主要分頁"><div class="wrap"><a href="#stage" data-v="stage">里程碑</a><a href="#play" data-v="play">活動影片</a><a href="#go" data-v="go">去哪玩</a><a href="#faq" data-v="faq">常見問題</a><a href="#help" data-v="help">找資源</a><input type="search" id="q" placeholder="搜尋，例如：爬行、講話" aria-label="搜尋整個資料庫"></div></nav>
 <main class="wrap" id="main"></main>
 <img class="fimg" src="art/family.webp" alt="" loading="lazy">
 <footer><div class="wrap">
@@ -197,7 +218,7 @@ find(){const nm=s=>s.toLowerCase().replace(/講話|講/g,'說').replace(/說話/
  return `<div class="hd"><h2>搜尋「${E($('q').value.trim())}」</h2><button type="button" class="btn" id="clr">清除搜尋</button></div>${as.length+qs.length+ms.length?'':'<p class="empty">找不到。試試短一點的詞，例如「爬」「湯匙」「睡」。</p>'}
  ${ms.length?`<section><h3>里程碑與警訊（${ms.length}）</h3><ul>${ms.map(m=>`<li><a href="#${m[0].id}">${E(m[0].name)}</a>・${m[2]}：${E(m[1])}</li>`).join('')}</ul></section>`:''}
  ${as.length?`<section><h3 style="margin-bottom:12px">活動（${as.length}）</h3><div class="g3">${as.map(actCard).join('')}</div></section>`:''}${qs.length?`<section><h3 style="margin-bottom:12px">常見問題（${qs.length}）</h3>${qs.map(faq).join('')}</section>`:''}`}};
-const draw=()=>{const f=$('q').value.trim();$('main').innerHTML=VW[f?'find':view]();document.body.classList.toggle('find',!!f);document.querySelectorAll('nav a').forEach(a=>{const o=!f&&a.dataset.v===view;a.classList.toggle('on',o);o?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});drawKids()};
+const draw=()=>{const isGo=view==='go'&&!$('q').value.trim();document.body.classList.toggle('go',isGo);const f=$('q').value.trim();$('main').innerHTML=VW[f?'find':view]();document.body.classList.toggle('find',!!f);document.querySelectorAll('nav a').forEach(a=>{const o=!f&&a.dataset.v===view;a.classList.toggle('on',o);o?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});drawKids();if(isGo)gmount()};
 const nav=document.querySelector('nav'),toMain=()=>scrollTo({top:$('main').offsetTop-nav.offsetHeight-(parseFloat(getComputedStyle(nav).top)||0)}),low=()=>$('main').getBoundingClientRect().top>innerHeight*.75;
 const setBand=(b,go)=>{band=b;sv('band',b);view='stage';$('q').value='';if(location.hash!=='#'+b)history.replaceState(null,'','#'+b);draw();const k=document.querySelector('.kid.on'),r=k.closest('.ruler');r.scrollTo({left:k.offsetLeft-r.clientWidth/2+k.offsetWidth/2});if(go)toMain()};
 /* 活動視窗 */
@@ -210,7 +231,7 @@ const open_=id=>{const a=A.find(x=>x.id===id);if(!a)return;const cs=CL(id),d=$('
  <div class="box"><div><h3>練什麼</h3><p>${E(a.g)}</p></div><div><h3>準備</h3><p>${E(a.m)}</p></div><div><h3>步驟</h3><ol>${a.st.map(x=>`<li>${E(x)}</li>`).join('')}</ol></div><div><h3>太難或太簡單時</h3><p>${E(a.x)}</p></div><p class="warn"><b>安全：</b>${E(a.s)}</p><button type="button" class="btn" id="cplink">複製這個活動的步驟</button><button type="button" class="btn" id="share">分享這個活動</button></div></div>`;
  d.dataset.a=id;if(!d.open)d.showModal();d.scrollTop=0;if(cs[0])showClip(cs[0])};
 let pushed=false,skip=false;
-$('dlg').addEventListener('close',()=>{$('dlg').innerHTML='';if(pushed){pushed=false;skip=true;history.back();setTimeout(()=>{skip=false},600)}else if(/^#a\d\d$/.test(location.hash))history.replaceState(null,'','#'+(view==='stage'?band:view))});
+$('dlg').addEventListener('close',()=>{$('dlg').innerHTML='';if(pushed){pushed=false;skip=true;history.back();setTimeout(()=>{skip=false},600)}else if(/^#(a\d\d$|go-)/.test(location.hash))history.replaceState(null,'','#'+(view==='stage'?band:view))});
 const copy=(t,m)=>navigator.clipboard.writeText(t).then(()=>toast(m),()=>toast('這個瀏覽器不允許複製'));
 document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(e.target===$('dlg'))return $('dlg').close();if(!t)return;const s=t.dataset;
  if(s.b)setBand(s.b,!t.classList.contains('kid')||low());
@@ -247,7 +268,102 @@ $('agef').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)
  else if(t.id==='addk'){ks.push({n:'',bd:'',wk:'40',done:{}});useKid(ks.length-1,true);$('bd').focus()}
  else if(t.id==='delk'&&confirm(`要移除「${kn(ki)}」嗎？這個孩子的生日和勾選紀錄會一起刪除，無法復原。`)){ks.splice(ki,1);useKid(Math.max(0,ki-1),true)}});
 $('agef').addEventListener('submit',e=>{e.preventDefault();calc(true)});
-const route=()=>{const h=location.hash.slice(1);if(bi(h))return setBand(h,false);if(/^a\d\d$/.test(h)){const a=A.find(x=>x.id===h);if(a){band=a.b;view='stage';draw();return open_(h)}}if(/^q\d\d$/.test(h)&&Q.some(f=>f.id===h)){view='faq';fq='';$('q').value='';draw();$(h).open=true;return $(h).scrollIntoView()}if(VW[h]&&h!=='find'){view=h;$('q').value='';draw();if(scrollY>$('main').offsetTop)toMain()}else draw()};
+/* ===== 去哪玩：公園、景點、活動地圖 ===== */
+const EQ={a:['溜滑梯','坐穩、控制身體，練習輪流等待'],b:['攀爬','手腳交替出力、找踩點，練協調和動作計畫'],c:['鞦韆','適應擺盪，練習坐穩和抓握'],d:['旋轉','感受轉動；慢慢轉，孩子說停就停'],e:['彈跳','雙腳跳、落地站穩'],f:['平衡搖晃','重心轉移和站穩'],g:['沙坑','挖、倒、捏，練手部力氣和假扮遊戲'],h:['戲水','舀水、倒水，認識不同觸感'],i:['滑索','抓緊撐住，練上肢和軀幹力氣'],j:['互動遊戲板','敲一敲、轉一轉，練手眼協調和一起玩']};
+const FC={t:'廁所',w:'無障礙廁所',s:'遮陽',h:'洗手沖洗',n:'哺乳室',p:'停車',r:'休息區',q:'無障礙車位'},KD={zoo:'動物・牧場',museum:'博物館・科學館',park:'樂園・主題園區',farm:'農場・森林',make:'觀光工廠・DIY',rail:'火車・鐵道',book:'圖書館・繪本'},EK={show:'親子表演・課程',fest:'節慶・展覽'};
+const CO='基隆市 臺北市 新北市 桃園市 新竹市 新竹縣 苗栗縣 臺中市 彰化縣 南投縣 雲林縣 嘉義市 嘉義縣 臺南市 高雄市 屏東縣 宜蘭縣 花蓮縣 臺東縣 澎湖縣 金門縣 連江縣'.split(' ');
+const KL={"基隆市": "https://www.klcg.gov.tw/tw/children/4301.html", "臺北市": "https://welfare.gov.taipei/Kids/parentChild/Index", "新北市": "https://lovebaby.sw.ntpc.gov.tw/#/parent-child-region", "桃園市": "https://babycare.tycg.gov.tw/#/res-map/parent-child", "新竹市": "https://wpcc.hccg.gov.tw/enrollment/", "新竹縣": "https://social.hsinchu.gov.tw/News.aspx?n=2783&sms=10087&_CSN=1029", "苗栗縣": "https://www.miaoli.gov.tw/News_Content.aspx?n=5615&s=260682", "臺中市": "https://parent-child.taichung.gov.tw/content/index.aspx?Parser=1,5,24,614", "彰化縣": "https://dearbaby.chcg.gov.tw/ActiveList.aspx?n=13&sms=10326", "南投縣": "https://educate.np2.tw/index.php", "雲林縣": "https://social.yunlin.gov.tw/cl.aspx?n=20591", "嘉義市": "https://social.chiayi.gov.tw/children/Default.aspx", "嘉義縣": "https://sabcc.cyhg.gov.tw/cp.aspx?n=B9AA8B48AE218D8F", "臺南市": "https://sab.tainan.gov.tw/News.aspx?n=21447&sms=19553", "高雄市": "https://cwsc.kcg.gov.tw/cp.aspx?n=FB81D67DDCEA0CF0", "屏東縣": "https://www.pthg.gov.tw/planjdp/cp.aspx?n=43416F400DA97983", "宜蘭縣": "https://www.google.com/maps/search/?api=1&query=%E5%AE%9C%E8%98%AD%E7%B8%A3%20%E8%A6%AA%E5%AD%90%E9%A4%A8", "花蓮縣": "https://ws.hl.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMzk5L3JlbGZpbGUvMjU4MzIvMTgwMjgzLzk1NmIyOGE5LTBiYmItNDJlYy1hODRlLTJkMzU1ODYxM2IzYi5wZGY%3D&n=6Iqx6JOu57ij5ZCE6Kaq5a2Q6aSo6LOH6KiKLnBkZg%3D%3D", "臺東縣": "https://ttbaby.taitung.gov.tw/kidvenue/1/#intro", "澎湖縣": "https://www.penghu.gov.tw/society/home.jsp?id=184", "金門縣": "https://social.kinmen.gov.tw/Content_List.aspx?n=E5D1C21FFA45E516", "連江縣": "https://www.facebook.com/p/%E9%80%A3%E6%B1%9F%E7%B8%A3%E6%89%98%E8%82%B2%E8%B3%87%E6%BA%90%E4%B8%AD%E5%BF%83-%E8%A6%AA%E5%AD%90%E9%A4%A8-61564070862258/"};
+const SRCN={tp:'臺北市共融式遊戲場網站',tc:'臺中市公園資訊網',ntpc:'新北市公園網站',typ:'桃園市 P@rk GO',ty:'桃園市特色遊戲場開放資料',ks:'高雄市工務局公園處',chc:'彰化縣公園網站',tn:'臺南市工務局',pt:'屏東縣 i 屏東',hl:'花蓮縣觀光網站',gov:'我的 E 政府',tour:'交通部觀光署開放資料',osm:'名稱與位置來自 OpenStreetMap'};
+const G={t:ld('gt','p'),c:ld('gc',''),d:'',e:new Set,f:new Set,k:'',ag:'',inc:false,q:'',w:'',me:null,box:false,n:24,fav:ld('fav',{}),on:''};
+const HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S3.5 15.4 3.5 9.3A4.6 4.6 0 0 1 12 6.9a4.6 4.6 0 0 1 8.5 2.4c0 6.1-8.5 11.2-8.5 11.2z"/></svg>';
+const loadJs=s=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=s;e.onload=ok;e.onerror=()=>{e.remove();no(s)};document.head.append(e)});
+const MV='2d4ff228',today=()=>iso(new Date());
+let gP=null,gmap=null,gcl=null,gbox=null,gmk={},gfit=true;
+const ty=o=>o.i[0]==='p'?'p':o.i[0]==='s'?'s':'e',gall=()=>[...PL.P,...PL.E],gget=i=>gall().find(o=>o.i===i);
+const uu=o=>Array.isArray(o.u)?(o.u[0]<0?o.u[1]:PL.U[o.u[0]]+o.u[1]):o.u||'',safeU=u=>/^https?:\/\//.test(u)?u:'';
+const km=(a,o)=>{const r=Math.PI/180,x=(o.x-a[1])*r*Math.cos((o.y+a[0])/2*r),y=(o.y-a[0])*r;return Math.hypot(x,y)*6371};
+const kidY=()=>{const k=ks[ki];if(!k.bd)return null;const [y,m,d]=k.bd.split('-').map(Number),a=mon(new Date(y,m-1,d),new Date());return a>=0&&a<156?Math.floor(a/12):null};
+const md=s=>`${+s.slice(5,7)}/${+s.slice(8)}`,when=o=>{const y=new Date().getFullYear(),f=s=>(+s.slice(0,4)!==y?s.slice(0,4)+'/':'')+md(s);return o.a===o.b?f(o.a):`${f(o.a)}–${f(o.b)}`};
+const rng=w=>{const n=new Date(),D=x=>iso(x),add=(d,k)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+k);if(w==='wk'){const g=n.getDay(),sat=g===0?add(n,-1):add(n,6-g);return [D(sat),D(add(sat,1))]}if(w==='m')return [D(n),D(new Date(n.getFullYear(),n.getMonth()+1,0))];if(w==='m1')return [D(new Date(n.getFullYear(),n.getMonth()+1,1)),D(new Date(n.getFullYear(),n.getMonth()+2,0))];return [D(n),'9999']};
+/* skipBox：算總數時不套用「地圖範圍」 */
+const gsel=()=>{const ql=G.q.trim().replace(/台(?=[北中南東灣])/g,'臺').split(/\s+/).filter(Boolean),r=rng(G.w),ag=G.ag==='me'?kidY():G.ag===''?null:+G.ag,bd=G.box&&gmap?gmap.getBounds():null,t0=today();
+ let l=gall().filter(o=>{const t=ty(o);if(G.t==='f'?!G.fav[o.i]:t!==G.t)return false;if(t==='e'&&o.b<t0)return false;if(G.c&&o.c!==G.c)return false;if(G.d&&o.d!==G.d)return false;
+  if(ql.length){const s=[o.n,o.c,o.d,o.a,o.l,o.q,o.ds].join(' ').replace(/台(?=[北中南東灣])/g,'臺');if(!ql.every(x=>s.includes(x)))return false}
+  if(bd&&!(o.y&&bd.contains([o.y,o.x])))return false;
+  if(G.t==='p'){if(G.inc&&!o.inc)return false;for(const x of G.e)if(!(o.e||'').includes(x))return false;if(ag!=null&&!(o.g&&ag>=o.g[0]&&ag<=o.g[1]))return false}
+  if(G.t==='p'||G.t==='s')for(const x of G.f)if(G.t==='p'&&!(o.f||'').includes(x))return false;
+  if(G.t!=='p'&&G.t!=='f'&&G.k&&o.k!==G.k)return false;
+  if(G.t==='e'&&(o.b<r[0]||o.a>r[1]))return false;return true});
+ if(G.me)l.sort((a,b)=>(a.y?km(G.me,a):1e9)-(b.y?km(G.me,b):1e9));else if(G.t==='e')l.sort((a,b)=>{const x=a.a<t0?t0:a.a,y=b.a<t0?t0:b.a;return x<y?-1:x>y?1:a.b<b.b?-1:1});
+ else if(G.t==='p')l.sort((a,b)=>CO.indexOf(a.c)-CO.indexOf(b.c)||(a.w?1:0)-(b.w?1:0)||(b.inc||0)-(a.inc||0)||(b.e||'').length-(a.e||'').length);else l.sort((a,b)=>CO.indexOf(a.c)-CO.indexOf(b.c));return l};
+const gtag=o=>{const t=ty(o),x=[];if(o.w)x.push('<span class="w">先確認是否開放</span>');if(t==='e')x.push(`<span class="d">${when(o)}</span>`,`<span>${EK[o.k]}</span>`);if(t==='s')x.push(`<span>${KD[o.k]}</span>`);if(t==='p'){if(o.inc)x.push('<span class="i">共融</span>');if(o.g)x.push(`<span class="d">${o.g[1]>=99?(o.g[0]?o.g[0]+' 歲以上':'全年齡'):o.g[0]+'–'+o.g[1]+' 歲'}</span>`);[...(o.e||'')].slice(0,4).forEach(k=>x.push(`<span>${EQ[k][0]}</span>`))}return x.join('')};
+const hb=o=>`<button type="button" class="hb" data-gv="${o.i}" aria-pressed="${!!G.fav[o.i]}" aria-label="${G.fav[o.i]?'從我的最愛移除':'加入我的最愛'}：${E(o.n)}">${HEART}</button>`;
+const gcard=o=>`<div class="gi"><button type="button" data-go="${o.i}"><h3>${E(o.n)}</h3><p>${E(o.c+(o.d||''))}${G.me&&o.y?`・${o.ap?'約 ':''}${km(G.me,o)<1?'不到 1':km(G.me,o).toFixed(km(G.me,o)<10?1:0)} 公里`:''}</p><div class="tg">${gtag(o)}</div></button>${hb(o)}</div>`;
+VW.go=()=>{const nf=Object.keys(G.fav).length;return `<h2>帶孩子去哪玩</h2><p class="lead">選縣市和想玩的，從地圖挑一個地方。點開就有 Google 地圖和導航。</p>
+ <div class="gt" role="group" aria-label="類型">${[['p','公園'],['s','親子景點'],['e','活動'],['f','我的最愛']].map(([k,n])=>`<button type="button" class="btn ${G.t===k?'on':''}" aria-pressed="${G.t===k}" data-gt="${k}">${n} <i id="n-${k}">${k==='f'?nf:''}</i></button>`).join('')}</div>
+ <div class="gw"><div id="gfx"></div><p id="gs" role="status">正在載入地點…</p><div id="gls"><div class="gl" id="gl"></div><div id="gmore" style="margin-top:14px"></div></div><div class="gmap" id="gm" aria-label="地點地圖"></div></div><section id="gx"></section>`};
+const gfx=()=>{const P=ch=>`<button type="button" class="ch" data-gc="${ch[0]}" aria-pressed="${ch[2]}">${ch[1]}</button>`,ds=G.c?[...new Set(gall().filter(o=>o.c===G.c&&(G.t==='f'||ty(o)===G.t)&&o.d).map(o=>o.d))].sort((a,b)=>a.localeCompare(b,'zh-TW')):[],ky=kidY(),cn=G.e.size+G.f.size+(G.ag!==''?1:0)+(G.k?1:0)+(G.inc?1:0);
+ const op=$('gmo')?$('gmo').open:innerWidth>900;
+ $('gfx').innerHTML=`<div class="gf"><select id="gcs" aria-label="縣市"><option value="">全台灣</option>${CO.map(c=>`<option ${G.c===c?'selected':''}>${c}</option>`).join('')}</select><select id="gds" aria-label="行政區" ${G.c?'':'disabled'}><option value="">${G.c?'全部行政區':'先選縣市'}</option>${ds.map(c=>`<option ${G.d===c?'selected':''}>${E(c)}</option>`).join('')}</select><input type="search" id="gq" placeholder="找名稱或地址" aria-label="找名稱或地址" value="${E(G.q)}"><button type="button" class="btn ${G.me?'on':''}" id="gme" aria-pressed="${!!G.me}">離我最近</button></div>
+ ${G.t==='f'?'':`<details class="gm2" id="gmo" ${op?'open':''}><summary>更多條件${cn?`（已選 ${cn}）`:''}</summary><div>
+ ${G.t==='p'?`<div class="chs"><b>想玩什麼</b>${Object.entries(EQ).map(([k,v])=>P(['e'+k,v[0],G.e.has(k)])).join('')}</div><div class="chs"><b>需要什麼</b>${P(['i','共融遊具',G.inc])}${['t','w','s','h','n','p'].map(k=>P(['f'+k,FC[k],G.f.has(k)])).join('')}</div><div class="chs"><b>孩子年齡</b><select id="gag" aria-label="孩子年齡"><option value="">不限年齡</option>${ky!=null?`<option value="me" ${G.ag==='me'?'selected':''}>${E(kn(ki))}（${ky} 歲）</option>`:''}${[1,2,3,4,5,6].map(y=>`<option value="${y}" ${G.ag===String(y)?'selected':''}>${y} 歲</option>`).join('')}</select></div>`:''}
+ ${G.t==='s'?`<div class="chs"><b>類型</b>${Object.entries(KD).map(([k,v])=>P(['k'+k,v,G.k===k])).join('')}</div>`:''}
+ ${G.t==='e'?`<div class="chs"><b>什麼時候</b>${[['wk','這個週末'],['m','這個月'],['m1','下個月']].map(([k,v])=>P(['w'+k,v,G.w===k])).join('')}</div><div class="chs"><b>類型</b>${Object.entries(EK).map(([k,v])=>P(['k'+k,v,G.k===k])).join('')}</div>`:''}
+ </div></details>`}`};
+const gicon=o=>L.divIcon({className:'',html:`<div class="pin ${ty(o)} ${o.ap?'ap':''} ${G.on===o.i?'on':''}" style="width:26px;height:26px"></div>`,iconSize:[26,26],iconAnchor:[13,30]});
+let gl_=[];
+const gdraw=fit=>{if(view!=='go'||!window.PL||!$('gl'))return;const l=gl_=gsel(),y=Object.keys(G.fav).length;
+ ['p','s','e'].forEach(k=>$('n-'+k).textContent=gall().filter(o=>ty(o)===k&&(k!=='e'||o.b>=today())&&(!G.c||o.c===G.c)).length);$('n-f').textContent=y;
+ const U={p:'座公園',s:'個景點',e:'個活動',f:'個收藏'}[G.t];let m=`找到 ${l.length} ${U}`;
+ if(G.t==='p'&&G.ag!=='')m+='。只列出官方有標示年齡的公園，其他公園請到現場看遊具告示。'+((G.ag==='me'?kidY():+G.ag)<2?'多數遊具建議 2 歲以上，2 歲以下請貼身陪玩。':'');
+ if(G.t==='p'&&G.f.size)m+='。官方沒寫的設施不會列入，可能漏掉一些公園。';
+ $('gs').innerHTML=E(m)+(G.c||G.d||G.q||G.e.size||G.f.size||G.k||G.w||G.ag!==''||G.inc||G.box?' <button type="button" class="try" id="gclr" style="display:inline-block;margin:0;color:var(--gm);font-size:16px">清除條件</button>':'');
+ $('gl').innerHTML=l.slice(0,G.n).map(gcard).join('')||`<p class="empty">${G.t==='f'?'還沒有收藏。看到喜歡的地方，按愛心就會存在這裡。':G.t==='p'&&G.c==='連江縣'?'目前沒有找到連江縣的官方遊戲場資料。':'沒有符合的地點，少選一個條件試試。'}</p>`;
+ $('gmore').innerHTML=(l.length>G.n?`<button type="button" class="btn" id="gmb">再看 ${Math.min(24,l.length-G.n)} 個</button>`:'')+(G.t==='f'&&l.length?`<button type="button" class="btn" id="gcp">複製我的清單</button><p class="sub" style="margin-top:8px">收藏只存在這台裝置。</p>`:'');
+ if(gmap){gcl.clearLayers();gmk={};gcl.addLayers(l.filter(o=>o.y).map(o=>{const k=L.marker([o.y,o.x],{icon:gicon(o),title:o.n,alt:o.n,keyboard:false});k.on('click',()=>gopen(o.i));gmk[o.i]=k;return k}));
+  if(fit&&!G.box){const p=l.filter(o=>o.y).slice(0,G.me?8:9999).map(o=>[o.y,o.x]);if(G.me)p.push(G.me);if(G.me||G.c||G.q||G.t==='f'){if(p.length)gmap.fitBounds(p,{padding:[34,34],maxZoom:15,animate:false})}else gmap.fitBounds([[21.9,119.9],[25.35,122.05]],{animate:false})}}};
+const gside=()=>{$('gx').innerHTML=`<div class="card"><h3>${G.c?G.c+'的':'各縣市'}親子館</h3><p class="sub">室內、適合 0–6 歲，多數要先預約。請到官方網站看地點和場次。</p><div class="chs" style="margin-top:10px">${(G.c?[G.c]:CO).map(c=>`<a class="btn" href="${E(KL[c])}" target="_blank" rel="noopener">${c}親子館${KL[c].includes('google')?'（Google 地圖）':''}</a>`).join('')}</div></div>
+ <details style="margin-top:14px"><summary>這些地點從哪裡來</summary><div><p>公園來自各縣市政府網站與開放資料（${PL.D.parks.replace(/-/g,'/')} 整理），景點與節慶來自交通部觀光署，親子表演來自文化部。各縣市公開的資料量不同，所以公園數量差很多，沒列出來不代表沒有。</p><p>「共融」依官方名稱或說明判斷。遊具標籤由官方文字整理，年齡只顯示官方寫明的。虛線大頭針代表只有約略位置，請用名稱導航。</p><p>活動日期可能更改，出發前請看主辦單位公告。</p><p class="src">地圖底圖：內政部國土測繪中心。部分位置：© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> 貢獻者（ODbL）。</p></div></details>`};
+const gmapInit=async()=>{const el=$('gm');if(gbox){el.replaceWith(gbox);gbox.id='gm';setTimeout(()=>gmap.invalidateSize(),0);return}
+ gbox=el;el.innerHTML='<div id="gmi" style="height:100%"></div>';gmap=L.map('gmi',{scrollWheelZoom:false,maxZoom:18,minZoom:6,zoomSnap:.5});gmap.attributionControl.setPrefix('');
+ gmap.on('click focus',()=>gmap.scrollWheelZoom.enable());gmap.on('mouseout',()=>gmap.scrollWheelZoom.disable());
+ if(EMBED)L.tileLayer('https://wmts.nlsc.gov.tw/wmts/EMAP/default/GoogleMapsCompatible/{z}/{y}/{x}',{maxZoom:19,attribution:'© 內政部國土測繪中心'}).addTo(gmap);
+ else{await loadJs('map/tw.js?v='+MV);L.polygon(TWP.map(r=>[r]),{color:'#3b2620',weight:1.5,fillColor:'#fff',fillOpacity:1,interactive:false}).addTo(gmap)}
+ gcl=L.markerClusterGroup({maxClusterRadius:46,showCoverageOnHover:false,chunkedLoading:true,iconCreateFunction:c=>{const n=c.getChildCount(),s=n<10?36:n<100?42:50;return L.divIcon({className:'',html:`<div class="cl" style="width:${s}px;height:${s}px">${n}</div>`,iconSize:[s,s]})}}).addTo(gmap);
+ const B=L.control({position:'bottomleft'});B.onAdd=()=>{const b=L.DomUtil.create('button','btn');b.type='button';b.id='gbx';b.textContent='只看地圖範圍';b.setAttribute('aria-pressed','false');L.DomEvent.disableClickPropagation(b);b.onclick=()=>{G.box=!G.box;b.classList.toggle('on',G.box);b.setAttribute('aria-pressed',G.box);G.n=24;gdraw()};return b};B.addTo(gmap);
+ gmap.setView([23.7,121],7);gmap.on('moveend',()=>{if(G.box){G.n=24;const l=gl_=gsel();$('gl')&&($('gl').innerHTML=l.slice(0,G.n).map(gcard).join('')||'<p class="empty">這個範圍裡沒有符合的地點。</p>',$('gs').firstChild.textContent=`地圖範圍內有 ${l.length} 個`)}})};
+/* 文化部親子活動：公開網站開啟時抓最新的，抓不到就用整理好的 */
+const glive=async()=>{if(!EMBED)return;try{const r=await fetch('https://cloud.culture.tw/frontsite/trans/SearchShowAction.do?method=doFindTypeJ&category=4',{signal:AbortSignal.timeout(12000)}),j=await r.json(),n=j.filter(x=>String(x.category)==='4').map(x=>{const s=x.showInfo&&x.showInfo[0]||{},lo=(s.location||'').replace(/台(?=[北中南東])/g,'臺'),m=lo.match(/^(..[市縣])(..?.?[區鄉鎮市])?/);if(!m||!CO.includes(m[1]))return;const y=+s.latitude,X=+s.longitude,o={i:'c'+String(x.UID).slice(-10).replace(/\W/g,''),n:String(x.title).trim(),c:m[1],a:x.startDate.replace(/\//g,'-'),b:x.endDate.replace(/\//g,'-'),k:'show',l:`${s.locationName||''} ${lo}`.trim(),u:safeU(x.sourceWebPromote||'')||safeU(x.webSales||'')};if(m[2])o.d=m[2];if(y>21&&y<27){o.y=y;o.x=X}return o}).filter(Boolean);if(n.length>4){const keep=PL.E.filter(o=>o.i[0]==='c'&&G.fav[o.i]&&!n.some(z=>z.i===o.i));PL.E=[...PL.E.filter(o=>o.i[0]!=='c'),...n,...keep];if(view==='go'&&!$('dlg').open)gdraw()}}catch(e){}};
+const gmount=async()=>{const first=!gP;if(first)gP=Promise.all([loadJs('map/places.js?v='+MV),loadJs('map/leaflet.js').then(()=>loadJs('map/mc.js')).catch(()=>0)]);
+ try{await gP}catch(e){gP=null;if($('gs'))$('gs').textContent='地點資料沒有載入成功，請重新整理再試一次。';return}
+ if(view!=='go'||!$('gfx'))return;gfx();gside();if(window.L&&L.markerClusterGroup)await gmapInit();else $('gm').innerHTML='<p class="empty">地圖沒有載入成功，仍可用清單查看。</p>';gdraw(true);if(first)glive();if(gwait){const w=gwait;gwait='';gopen(w)}};
+let gwait='';
+const gopen=i=>{const o=gget(i);if(!o)return toast('這個地點已經不在清單裡');history.pushState(null,'','#go-'+i);pushed=true;gshow(o)};
+const gq=o=>encodeURIComponent(`${o.n} ${o.c}${o.d||''}`);
+const gshow=o=>{const t=ty(o),d=$('dlg'),old=G.on,pt=o.y&&!o.ap?o.y+','+o.x:'',u=safeU(uu(o)),q=pt||gq(o);G.on=o.i;[old,o.i].forEach(k=>{if(gmk[k])gmk[k].setIcon(gicon(gget(k)))});
+ const row=(a,b)=>b?`<div><dt>${a}</dt><dd>${b}</dd></div>`:'';
+ d.innerHTML=`<div class="dh"><div><span class="sub">${E(o.c+(o.d||''))}</span><h2 id="dt" style="font-size:26px">${E(o.n)}</h2></div><div style="display:flex;gap:6px;align-items:center">${hb(o)}<button type="button" class="btn" id="x">關閉</button></div></div>
+ <div class="gd"><div>${EMBED?`<iframe src="https://www.google.com/maps?q=${q}&z=${pt?17:15}&hl=zh-TW&output=embed" title="${E(o.n)}的 Google 地圖" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>`:`<div class="nomap"><p>預覽版不能顯示 Google 地圖。<br>放上公開網站後，這裡會直接顯示。</p></div>`}${o.ap?'<p class="sub" style="margin-top:6px">官方只給名稱，地圖以名稱搜尋，位置請再確認。</p>':''}</div>
+ <div class="gb">${o.w?`<p class="warn"><b>出發前先確認：</b>${E(o.w)}</p>`:''}<div class="tg">${gtag(o)}</div><div class="row"><a class="btn main" href="https://www.google.com/maps/dir/?api=1&destination=${q}" target="_blank" rel="noopener">導航過去</a><a class="btn" href="https://www.google.com/maps/search/?api=1&query=${gq(o)}" target="_blank" rel="noopener">看照片和評論</a><button type="button" class="btn" id="gsh">分享</button></div>
+ <dl>${row('日期',t==='e'?E(when(o)):'')}${row(t==='e'?'地點':'地址',E(o.a?o.c+o.d+o.a:o.l||''))}${row('開放時間',E(o.h||''))}${row('費用',E(o.fee||''))}${row('介紹',E(o.ds||''))}${row('遊具',E(o.q||''))}${row('設施',[...(o.f||'')].map(k=>FC[k]).join('、'))}${o.e?row('可以練什麼',`<ul>${[...o.e].map(k=>`<li><b>${EQ[k][0]}</b>：${EQ[k][1]}</li>`).join('')}</ul>`):''}</dl>
+ ${t==='p'?'<p class="warn"><b>安全：</b>先看現場告示的適用年齡。遊具太燙、濕滑或損壞就不要玩，孩子攀爬時大人站在伸手扶得到的地方。</p>':''}
+ <p class="src">${u?`<a href="${E(u)}" target="_blank" rel="noopener">${t==='e'?'主辦單位網頁':'官方網頁'}</a>・`:''}來源：${t==='e'?(o.k==='show'?'文化部':'交通部觀光署'):SRCN[o.s]}</p></div></div>`;
+ d.dataset.g=o.i;if(!d.open)d.showModal();d.scrollTop=0};
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const s=t.dataset;
+ if(s.gt){G.t=s.gt;G.k='';G.d='';G.n=24;sv('gt',G.t);document.querySelectorAll('[data-gt]').forEach(b=>{const o=b===t;b.classList.toggle('on',o);b.setAttribute('aria-pressed',o)});gfx();gdraw(true)}
+ else if(s.go)gopen(s.go);
+ else if(s.gv){const o=gget(s.gv);if(G.fav[s.gv])delete G.fav[s.gv];else G.fav[s.gv]=1;sv('fav',G.fav);const f=!!G.fav[s.gv];document.querySelectorAll(`[data-gv="${s.gv}"]`).forEach(b=>{b.setAttribute('aria-pressed',f);b.setAttribute('aria-label',(f?'從我的最愛移除：':'加入我的最愛：')+o.n)});$('n-f').textContent=Object.keys(G.fav).length;if(!$('dlg').open)toast(f?'已加入我的最愛':'已從我的最愛移除');if(G.t==='f')gdraw()}
+ else if(s.gc){const k=s.gc.slice(1);if(s.gc[0]==='i')G.inc=!G.inc;else if(s.gc[0]==='k')G.k=G.k===k?'':k;else if(s.gc[0]==='w')G.w=G.w===k?'':k;else{const S_=G[s.gc[0]];S_.has(k)?S_.delete(k):S_.add(k)}G.n=24;gfx();const b=document.querySelector(`[data-gc="${s.gc}"]`);b&&b.focus({preventScroll:true});gdraw(true)}
+ else if(t.id==='gclr'){Object.assign(G,{c:'',d:'',e:new Set,f:new Set,k:'',ag:'',inc:false,q:'',w:'',box:false,n:24});sv('gc','');const b=$('gbx');if(b){b.classList.remove('on');b.setAttribute('aria-pressed','false')}gfx();gside();gdraw(true)}
+ else if(t.id==='gmb'){G.n+=24;gdraw()}
+ else if(t.id==='gcp')copy(gl_.map(o=>`${o.n}（${o.c}${o.d||''}）${ty(o)==='e'?when(o):''}\nhttps://www.google.com/maps/search/?api=1&query=${gq(o)}`).join('\n\n'),'已複製清單');
+ else if(t.id==='gsh'){const o=gget($('dlg').dataset.g),url='https://mattsue1003.github.io/child-dev-0to6/#go-'+o.i,cp=()=>copy(`${o.n}（${o.c}${o.d||''}）\n${url}`,'已複製連結，可以貼給家人');if(navigator.share)navigator.share({title:o.n,text:`${o.n}（${o.c}${o.d||''}）`,url}).catch(e=>{if(e.name!=='AbortError')cp()});else cp()}
+ else if(t.id==='gme'){if(G.me){G.me=null;gfx();return gdraw(true)}if(!navigator.geolocation)return toast('這個瀏覽器不能取得位置');t.textContent='正在找你的位置';navigator.geolocation.getCurrentPosition(p=>{G.me=[p.coords.latitude,p.coords.longitude];G.c='';G.d='';G.n=24;gfx();gside();gdraw(true);toast('已依距離排列，位置不會上傳')},()=>{t.textContent='離我最近';toast('沒有取得位置，請改選縣市')},{timeout:10000,maximumAge:300000})}
+});
+document.addEventListener('change',e=>{const t=e.target;if(t.id==='gcs'){G.c=t.value;G.d='';sv('gc',G.c);gside()}else if(t.id==='gds')G.d=t.value;else if(t.id==='gag')G.ag=t.value;else return;G.n=24;gfx();gdraw(true)});
+let gqt;document.addEventListener('input',e=>{if(e.target.id==='gq'){clearTimeout(gqt);gqt=setTimeout(()=>{G.q=$('gq')?$('gq').value:'';G.n=24;gdraw(true)},220)}});
+
+const route=()=>{const h=location.hash.slice(1);const gm=h.match(/^go-([psec]\w+)$/);if(gm){view='go';$('q').value='';gwait=gm[1];history.replaceState(null,'','#go');return draw()}if(bi(h))return setBand(h,false);if(/^a\d\d$/.test(h)){const a=A.find(x=>x.id===h);if(a){band=a.b;view='stage';draw();return open_(h)}}if(/^q\d\d$/.test(h)&&Q.some(f=>f.id===h)){view='faq';fq='';$('q').value='';draw();$(h).open=true;return $(h).scrollIntoView()}if(VW[h]&&h!=='find'){view=h;$('q').value='';draw();if(scrollY>$('main').offsetTop)toMain()}else draw()};
 addEventListener('hashchange',()=>{if(skip){skip=false;return}const h=location.hash.slice(1);if($('dlg').open){pushed=false;$('dlg').close();if(!h||h===band||h===view)return}route()});
 const upd=()=>{$('up').hidden=scrollY<$('main').offsetTop+300;$('up').textContent=view==='stage'&&!$('q').value.trim()?'換月齡':'回到上面'};addEventListener('scroll',upd,{passive:true});
 $('srcs').innerHTML='資料來源：'+Object.values(S).filter(s=>s[1]).map(s=>`<a href="${s[1]}" target="_blank" rel="noopener">${E(s[0])}</a>`).join('、');
